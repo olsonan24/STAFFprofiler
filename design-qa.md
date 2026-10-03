@@ -1,0 +1,13 @@
+# Recreation QA
+
+Final result: passed for the local administrative interface and setup workflows.
+
+The dashboard, navigation, captured entry forms and job chooser were inspected against source screenshots and rendered markup. The original stylesheet, logo, inline network artwork and icon font are stored locally. Form saving, client scoping, reloading, job selection, user settings and delete/undo were exercised in the browser. No browser error entries were reported.
+
+Two defects were corrected: icon encoding and mobile dialog stacking. Dialog Close was rechecked after the stacking correction. Narrow layout was observed at an effective 434 CSS pixels; the in-app browser did not apply the requested 390-pixel layout exactly. No horizontal DOM overflow was observed at the effective width. Exact device testing at 390 pixels remains unverified.
+
+Known deliberate differences: static network artwork, wrapping mobile navigation, anonymous demo users, local-only storage, demo authentication, and disabled server-dependent results and credential changes. Backend calculation, report, PDF, email and production access-control parity is not claimed.
+
+## GitHub and Vercel build verification
+
+On 2026-10-03, a clean `npm ci`, syntax checks and the static build passed using Node.js 24.15.0. All eight published assets were served successfully with their correct content types. Root, `/clients` and `/jobs` returned the application entry point. The built output was opened in the browser; demo sign-in, Clients navigation and a direct reload of `/clients` succeeded, with no browser error entries. The repository configuration points Vercel at the same `dist` output and supplies the application route fallback. These checks validate the local deployment artifact; they do not assert that a Vercel deployment has been created.
