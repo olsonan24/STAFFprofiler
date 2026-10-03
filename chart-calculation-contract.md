@@ -1,39 +1,27 @@
-# Chart values and calculation handoff
+# Personal calculations and job matching
 
-`charts.js` renders results independently of their calculation. `chart-data.js` supplies explicitly illustrative anonymous examples. It does not compute numerology or compatibility scores from people's names or dates. Newly created jobs show an empty result state until calculated values are supplied.
+Personal charts use the preserved LFS-SOFTWARE arithmetic sources at commit `463d8919faae0210a47eb16395285652c247b993`. The legacy student Report supplies identity values; the annual and monthly engines supply time maps, as in LFS's own chart view. Source hashes are verified by the test suite.
 
-An optional job `ResultData` object replaces the examples:
+Staff Profiler's **PYE** label maps to LFS **ESS**. Annual essence sums the ordinal values of currently active name letters (A=1 through Z=26), preserving raw totals and complete reductions. PY adds birth day, birth month, and reduced calendar year. The tooltip displays raw values as **PYE / PY**, with reductions and arithmetic available in the calculation dialog. `66/34` means two distinct raw values: 66 reduces to 66/12/3 and 34 to 34/7. A person's actual pair depends on full birth name, birthdate, and selected year; the original Zelensky account record has not been imported or validated.
 
-```json
-{
-  "illustrative": false,
-  "rows": [
-    {
-      "personId": "local-person-id",
-      "name": "Person's display name",
-      "weights": [31, 16, 31, 22],
-      "score": 98,
-      "part": 90,
-      "months": [0],
-      "days": [0],
-      "years": [0, 0, 0, 0, 0]
-    }
-  ],
-  "totals": { "green": [94], "red": [6] },
-  "dayTotals": { "green": [94], "red": [6] }
-}
-```
+The adapter requires a valid nonfuture birthdate in DD-MM-YYYY or DD/MM/YYYY and a name normalised to A-Z words. It prevents the upstream parser's invalid-date fallback. Legacy Report receives DD/MM/YYYY; the annual core receives ISO YYYY-MM-DD to prevent ambiguous slash dates swapping day and month. Annual letter age follows the source's January calendar convention. The chart supports birth year through 254 years after birth.
 
-This is a shortened schema illustration. Each months, days, histogram green and histogram red array must have **60 entries**. Percentages must be finite and between 0 and 100. Four nonnegative profile weights are converted to percentage widths, with all-zero input rendered safely as an empty bar. Result person IDs must be unique. The current timeline is five years centred on the current calendar year; daily mode covers 30 days before today through 29 days after today.
+P/M/E/I bars use the student's name digit occurrence groups: Physical 4/5, Mental 1/8, Emotional 2/3/6, Intuitive 7/9. Raw counts are converted into percentages of their total. Equivalence to the original private Staff Profiler T1-T4 values is not yet verified. Source flags are not used for criminology interpretations or employment conclusions.
 
-The captured source uses four profile segments from `T1`, `T2`, `T3`, `T4` divided by `TT`, with palette colours green, yellow, salmon and blue. The two narrow bars use `Score` and `Part` directly as percentage widths. Monthly presentation code modulo 10 selects the palette; a code above 9 adds the rounded corner. Daily cells use the palette, with future days rounded. Annual overlay codes 0–3 map to four underline styles. These are observed **presentation rules**, not an inferred scoring algorithm.
+## Separate matching-result contract
 
-Before adding the actual calculation engine, supply the meaning and formulas for the four profile values and total, both score percentages, monthly/daily codes, annual overlay bands and their notes, histogram percentages, reference-person reshuffling, personal chart values and report text. Include a small input/output example to verify the engine against the original. If the original total `TT` differs from the sum of the four weights, supply that rule so the adapter can preserve it.
+`chart-data.js` supplies explicitly illustrative matching examples. It does not compute compatibility scores or hiring recommendations. New jobs show an empty matching state until supplied results exist. Personal charts remain available from people lists independently.
 
-Selecting **Reshuffle to this person** currently changes only the local preview's blueprint. It clears compatibility colours and score bars and says calculation is pending. It does not invent recalculated values or contact the original server. Returning to example results restores the original illustration.
+A job's optional `ResultData` object accepts:
 
-The person chart dialog supplies the visual timeline and slider, with missing calculated values shown as dashes. The report menu opens an expandable report shell with no invented prose. PDF output remains unavailable.
+- `rows`: unique personId, display name, four nonnegative weights, score and part percentages, 60 monthly codes, and 60 daily codes.
+- `totals` and `dayTotals`: green and red arrays of 60 finite percentages from 0 through 100.
+- `illustrative`: whether these are sample values.
 
-## Inspection evidence
+Each code is an integer 0–16 with final digit 0–6. Codes above 9 receive rounded cells. Score bars preserve full and partial percentages. The timeline covers five years centred on the current year; daily mode covers today minus 30 days through today plus 29 days. Daily tooltips show the corresponding month's personal values; no personal-day formula is claimed.
 
-The supplied six screenshots establish the client → active jobs → open job → results route and bar layout. The previously captured frontend bundle establishes monthly/daily rendering, sorting by score, name menus, personal chart slider and report interaction structure. The original login rejected the prior credentials during this follow-up; attempted private-window shortcuts did not expose a controllable private tab. Live clicking through those original result screens remains unverified. No original account records were changed, and no reshuffle request was sent to the original service.
+The original frontend's colours and bars establish presentation rules, not the matching algorithm. Its T1-T4/TT relationship, Score/Part formulas, monthly and daily matching codes, annual matching bands, aggregate bars, and reference-person rescoring still require an authoritative formula and a small input/output fixture.
+
+**Reshuffle to this person** changes the preview blueprint and clears matching colours and score bars until scoring is available. Reset preview restores the sample. It neither invents recalculated scores nor calls the original service.
+
+Report menus display calculated numeric values. Narrative text and PDF generation remain pending.

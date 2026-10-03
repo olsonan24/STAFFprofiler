@@ -19,3 +19,14 @@ The follow-up adds ten published files in total, including two chart modules. Br
 The original site login failed during this follow-up. Private-window shortcuts did not provide a controllable private tab. The new result interactions are reconstructed from the supplied screenshots and captured frontend source, with local browser verification. Live interaction parity on the original result screens remains unverified. All sample numbers are labelled illustrative, personal calculated values remain blank, and reports contain no fabricated interpretations.
 
 The chart release deployed successfully through the existing GitHub/Vercel integration. On the live production alias `https://staffprofiler.vercel.app/`, demo login, client selection, five-job navigation, opening the shuffle chart and reloading its nested results URL succeeded. The rendered chart contained 15 people and 900 monthly cells; no browser error entries were reported. At the effective 1280-pixel viewport, the document width was 1265 pixels, with no page overflow. The captured live preview is included in `docs/chart-preview.jpg`.
+# Redesign verification — 2026-10-03
+
+- Rebuilt all top-level pages, persistent navigation, client selection, lists, forms, dialogs, job results, and personal charts in the forest/ivory design system. Added search, explicit record actions, selection filtering, responsive navigation, and reduced-motion support.
+- Completed all ten tutorial steps and verified return to the starting page and client.
+- Verified client → jobs → open job; monthly/daily switching; person menus; chart year controls; month calculation details; people and chart searches; new person creation and calculated chart output.
+- Verified job copy, selection changes, save, refresh persistence, delete, and Undo using temporary local records. Verified account view and user permission presets across tabs.
+- Reviewed desktop and phone layouts, including the mobile menu, forms, and intentionally scrollable charts. No full-page horizontal overflow was observed. Latest browser console check reported no errors.
+- All 11 data/calculation checks pass, including pinned source hashes, 66/34 raw arithmetic, full reduction trails, monthly carry rules, date validation, source age convention, and year boundaries. Static build passes with no environment variables.
+- Source identity data in the demo is fictional. Personal values are calculated; matching scores, colours, and aggregate bars remain illustrative. Original Zelensky inputs and matching formulas are not verified. Narrative reports, PDFs, shared persistence, and production account services remain pending.
+
+## Earlier recreation evidence

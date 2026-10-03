@@ -1,14 +1,25 @@
 // Presentation fixtures only. No numerology, compatibility or hiring calculations.
-export const DEMO_VERSION=1;
+export const DEMO_VERSION=2;
 export function installChartExamples(db) {
   if(db.chartExamplesVersion>=DEMO_VERSION)return false;
   const owner=db.clients.find(c=>c.id==='22');
   if(!owner)return false;
+  const previousVersion=db.chartExamplesVersion||0;
+  const first=['Amelia','James','Charlotte','Noah','Olivia','Henry','Isla','Theo','Sophie','Ethan','Grace','Oliver','Maya','Liam','Ella','Oscar','Lucy'];
+  const last=['Morgan','Lewis','Bennett','Clarke','Hughes'];
+  const exampleName=i=>first[i%first.length]+' '+last[i%last.length];
+  if(previousVersion===1){
+    for(const [group,prefix] of [['staff','Demo Person'],['applicants','Demo Applicant']])for(const p of db[group]){
+      if(p.demo&&new RegExp('^'+prefix+' [0-9]+$').test(p.FullName)&&p.CalledName===p.FullName&&!p.txtBirthdate){const i=Number(p.id.split('-').at(-1))-1;p.FullName=exampleName(group==='applicants'?i+10:i);p.CalledName=p.FullName;p.txtBirthdate=`${String(i%25+1).padStart(2,'0')}-${String(i%12+1).padStart(2,'0')}-${1970+i%25}`;p.Notes='Fictional person and birthdate for the sample workspace.';}
+    }
+    for(const j of db.jobs)if(j.demoChart&&j['job-selection-ids'])j['job-selection']=j['job-selection-ids'].map(id=>[...db.staff,...db.applicants].find(p=>p.id===id)?.CalledName).filter(Boolean);
+    db.chartExamplesVersion=DEMO_VERSION;return true;
+  }
   const people=Array.from({length:85},(_,i)=>({id:`chart-staff-${i+1}`,client:owner.id,
-    FullName:`Demo Person ${String(i+1).padStart(2,'0')}`,CalledName:`Demo Person ${String(i+1).padStart(2,'0')}`,
-    txtBirthdate:'',IsActive:true,Notes:'Anonymous chart interface example. No real personal data.',demo:true}));
+    FullName:exampleName(i),CalledName:exampleName(i),
+    txtBirthdate:`${String(i%25+1).padStart(2,'0')}-${String(i%12+1).padStart(2,'0')}-${1970+i%25}`,IsActive:true,Notes:'Fictional person and birthdate for the sample workspace.',demo:true}));
   const applicants=Array.from({length:3},(_,i)=>({id:`chart-applicant-${i+1}`,client:owner.id,
-    FullName:`Demo Applicant ${i+1}`,CalledName:`Demo Applicant ${i+1}`,txtBirthdate:'',demo:true}));
+    FullName:exampleName(i+10),CalledName:exampleName(i+10),txtBirthdate:`0${i+1}-0${i+1}-${1991+i}`,demo:true}));
   for(const [group,rows] of [['staff',people],['applicants',applicants]]) {
     for(const row of rows)if(!db[group].some(r=>r.id===row.id))db[group].push(row);
   }

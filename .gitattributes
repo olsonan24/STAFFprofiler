@@ -1,2 +1,3 @@
 * text=auto eol=lf
+vendor/lfs/**/*.ts -text
 *.woff2 binary

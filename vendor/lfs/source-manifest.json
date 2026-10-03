@@ -1,0 +1,46 @@
+{
+  "repository": "https://github.com/olsonan26/LFS-SOFTWARE",
+  "commit": "463d8919faae0210a47eb16395285652c247b993",
+  "files": [
+    {
+      "file": "core/historicalDate.ts",
+      "source": "src/core/historicalDate.ts",
+      "sha256": "4d8a1108b0aef153aeb79dae172e4f9a06443bb1056f575a143a44b087a6acd6"
+    },
+    {
+      "file": "core/lettrology-engine/annualEngine.ts",
+      "source": "src/core/lettrology-engine/annualEngine.ts",
+      "sha256": "ba4dabd22fd580e087b8c362eb55d334fb91aafa1d1b3eb42f4c9d07ae2632ec"
+    },
+    {
+      "file": "core/lettrology-engine/monthlyEngine.ts",
+      "source": "src/core/lettrology-engine/monthlyEngine.ts",
+      "sha256": "5a9cd8e05c5290dc5b3b23e6bb072eb5f65d2365704bd42651af8f77ac51d0f4"
+    },
+    {
+      "file": "core/lettrology-engine/compoundTrail.ts",
+      "source": "src/core/lettrology-engine/compoundTrail.ts",
+      "sha256": "dcf3537bfba6d6005206b272d9be5ab5f259d7b41006e606e0ac1d3f848db07a"
+    },
+    {
+      "file": "core/lettrology-engine/timelineEngine.ts",
+      "source": "src/core/lettrology-engine/timelineEngine.ts",
+      "sha256": "7936aa08e3c1cdacc86028a3d6290762e64b01f215d7e994e954c8437fdda795"
+    },
+    {
+      "file": "core/lettrology-engine/letterValues.ts",
+      "source": "src/core/lettrology-engine/letterValues.ts",
+      "sha256": "5f4fbb67f08e986c4b4cdf00ac5b3db9681944fdfa3379553aa06eb122743368"
+    },
+    {
+      "file": "core/lettrology-engine/identityCalculations.ts",
+      "source": "src/core/lettrology-engine/identityCalculations.ts",
+      "sha256": "b5d8a6dd516ae55cec33b5d68d9806731036fa6142bb7b2252eb8bf3eb00ea96"
+    },
+    {
+      "file": "student/numerology.ts",
+      "source": "src/vendor/student-charts/numerology.ts",
+      "sha256": "00bd0f661f9b0ffe3cb94aa99fa64ea5cfd4a27a434d6ee2dd2dca23abc88aa8"
+    }
+  ]
+}

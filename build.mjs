@@ -1,11 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import './compile-engine.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const output=path.join(root,'dist');
 const files=[
-  'index.html','app.js','charts.js','chart-data.js','app.css','templates.json','presets.json',
+  'index.html','app.js','charts.js','personal-chart.js','chart-data.js','app.css','design.css','workspace.js','tutorial.js','icons.js','assets/chart-engine.js','templates.json','presets.json',
   'assets/source.css','assets/fontawesome.woff2',
   'assets/icons/staffprofiler6_white.svg'
 ];

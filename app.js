@@ -1,6 +1,9 @@
 import {installChartExamples} from './chart-data.js';
 import {createChartWorkspace} from './charts.js';
+import {createWorkspace} from './workspace.js';
+import {createTutorial} from './tutorial.js';
 const templates=await fetch('/templates.json').then(r=>r.json());
+templates.header='';
 const presets=await fetch('/presets.json').then(r=>r.json());
 const root=document.querySelector('#root'),dialogs=document.querySelector('#dialogs');
 const key='staffprofiler.recreation.v1';
@@ -14,9 +17,9 @@ const client=()=>db.activeClient==='root'?'Precision Personnel':db.clients.find(
 const visible=group=>db[group].filter(r=>(group==='clients'?r.parent:r.client)===(db.activeClient||'root'));
 function persist(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{notify('Could not save. Browser storage is full or unavailable.');return false}}
 function notify(message,undo=false){const n=document.querySelector('#notice');n.textContent=message;if(undo){const b=document.createElement('button');b.className='btn btn-sm btn-secondary ms-3';b.textContent='Undo';b.onclick=()=>{db[lastDeleted.group].push(lastDeleted.record);persist();lastDeleted=null;render();n.className='';};n.append(b)}n.className='visible';clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.className='',undo?15000:4500)}
-function go(url){closeDialog();history.pushState({},'',url);jobTab='job-details';userTab='user-new';draft={};render();scrollTo(0,0)}
+function go(url){closeDialog();document.body.classList.remove('nav-open');history.pushState({},'',url);jobTab='job-details';userTab='user-new';draft={};render();scrollTo(0,0)}
 function parse(){const parts=location.pathname.split('/').filter(Boolean);const [group,id]=parts;return {group:group||'dashboard',id:group==='jobs'&&id==='shuffle'&&parts.length>2?parts[2]:id,results:group==='jobs'&&parts.at(-1)==='results'}}
-function readFields(){const result={};root.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='password')return;result[e.name||e.id]=e.type==='checkbox'?e.checked:e.value});return result}
+function readFields(){const result={};root.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='password'||!(e.name||e.id))return;result[e.name||e.id]=e.type==='checkbox'?e.checked:e.value});return result}
 function fillFields(data){root.querySelectorAll('input,textarea,select').forEach(e=>{const val=data[e.name||e.id];if(val===undefined)return;if(e.type==='checkbox')e.checked=Boolean(val);else e.value=val})}
 function makeAccessible(){root.querySelectorAll('i[role=button],.p4-applicant-item').forEach(e=>e.tabIndex=0);root.querySelectorAll('.card-header a').forEach(e=>e.setAttribute('aria-label','Add '+parse().group.replace(/s$/,'')));root.querySelectorAll('input:not([name])').forEach(e=>e.name=e.id);root.querySelectorAll('input[type=email]').forEach(e=>e.autocomplete='email');root.querySelectorAll('form').forEach(f=>f.autocomplete='off');root.querySelectorAll('i.fa-plus-circle[role=button]').forEach(e=>e.setAttribute('aria-label','Add job'));root.querySelectorAll('i.fa-undo[role=button]').forEach(e=>e.setAttribute('aria-label','Return to Precision Personnel'));root.querySelectorAll('input').forEach(e=>{const label=root.querySelector(`label[for="${e.id}"]`);if(label?.textContent.includes('*'))e.required=true});const name=root.querySelector('[name=Client],[name=FullName]');if(name)name.required=true;root.querySelectorAll('input[id^=txtDate],#txtBirthdate').forEach(e=>{e.placeholder||='DD-MM-YYYY';e.pattern='[0-9]{2}-[0-9]{2}-[0-9]{4}';e.title='Use DD-MM-YYYY';e.addEventListener('focus',()=>datePicker(e),{once:true})});}
 function datePicker(field){const wrap=field.parentElement;if(wrap.querySelector('[type=date]'))return;const picker=document.createElement('input');picker.type='date';picker.className='form-control';picker.setAttribute('aria-label',`Choose ${root.querySelector(`label[for="${field.id}"]`)?.textContent||'date'}`);picker.onchange=()=>{const [y,m,d]=picker.value.split('-');field.value=`${d}-${m}-${y}`;field.dispatchEvent(new Event('input',{bubbles:true}));picker.remove()};wrap.classList.add('date-control');wrap.append(picker)}
@@ -24,8 +27,8 @@ function render(){
  let {group,id,results}=parse();
  if(group==='logout'){sessionStorage.removeItem('staffprofiler.demoSession');history.replaceState({},'','/login');group='login'}
  if(group!=='login'&&!sessionStorage.getItem('staffprofiler.demoSession')){history.replaceState({},'','/login');group='login';id=null}
- if(group==='login'){root.innerHTML=templates.login;const f=root.querySelector('form');f.querySelector('[name=username]').setAttribute('aria-label','Username');f.querySelector('[name=password]').setAttribute('aria-label','Password');f.querySelectorAll('input').forEach(e=>e.required=true);f.insertAdjacentHTML('afterend','<div class="local-help">Local demo · enter demo / demo</div>');return}
- if(results){const record=visible('jobs').find(r=>r.id===id);if(!record){go('/jobs');notify('Job not found for the selected client.');return}root.innerHTML=templates.header.replaceAll('Precision Personnel',esc(client()))+'<div class="container" style="padding-top:80px;padding-bottom:30px" data-results-host></div>';chartUI.render(record);return}
+ if(group==='login'){workspace.update('login');return}
+ if(results){const record=visible('jobs').find(r=>r.id===id);if(!record){go('/jobs');notify('Job not found for the selected client.');return}root.innerHTML='<div data-results-host></div>';chartUI.render(record);workspace.update(group,id,true);return}
  let name=group;
  if(id) name=group==='users'?userTab:({clients:'client-new',staff:'staff-new',applicants:'applicant-new',jobs:jobTab}[group]);
  if(!templates[name]){root.innerHTML=templates.header+templates.dashboard;notify('Page not available in this recreation.');return}
@@ -38,12 +41,13 @@ function render(){
  if(id&&group!=='jobs'){const record=id==='new'?draft:visible(group).find(r=>r.id===id);if(id!=='new'&&!record){go('/'+group);notify('Record not found.');return}fillFields({...record,...draft});if(id!=='new'){const h=root.querySelector('.card-header');h.textContent=group==='users'?'Editing a User. Fill in the form below to edit this user.':'Editing '+({clients:'a Client',staff:'a Staff member',applicants:'an Applicant'}[group]);}if(group==='users'){draft={...record,...draft};restoreSelections()}}
  if(id&&group==='jobs')renderJob(id);
  makeAccessible();companyLabels();if(['staff','applicants'].includes(group)&&id){root.querySelector('[name=CalledName]').required=true;root.querySelector('#txtBirthdate').required=true;}
+ workspace.update(group,id,false);
 }
 function companyLabels(){const check=root.querySelector('#chkIsCompany');if(!check)return;for(const [id,personal,business]of[['txtFullName','Full Birth Name','Registered Name'],['txtCalledName','Called Name','Trading Name']]){root.querySelector(`label[for=${id}]`).textContent=check.checked?business:personal;root.querySelector('#'+id).placeholder=check.checked?business:personal}}
 function restoreSelections(){const holders=root.querySelectorAll('.p4-applicant-holder');if(holders.length!==2)return;const selected=draft[userTab]||[];holders[0].querySelectorAll('.p4-applicant-item').forEach(item=>{if(selected.includes(item.querySelector('.btn').textContent))holders[1].append(item)});holders[1].querySelectorAll('i').forEach(e=>{e.classList.replace('fa-arrow-circle-o-right','fa-arrow-circle-o-left')})}
 function stash(){Object.assign(draft,readFields());const h=root.querySelectorAll('.p4-applicant-holder');if(h.length===2){draft[parse().group==='jobs'?jobTab:userTab]=[...h[1].querySelectorAll('.btn')].map(e=>e.textContent);if(parse().group==='jobs')draft['job-selection-ids']=[...h[1].querySelectorAll('[data-person]')].map(e=>e.dataset.person)}}
-function closeDialog(){dialogs.innerHTML='';document.body.style.overflow='';modalReturn?.focus();modalReturn=null}
-function modal(markup){if(!dialogs.children.length)modalReturn=document.activeElement;dialogs.innerHTML='<div class="modal-backdrop-local"></div>'+markup;document.body.style.overflow='hidden';dialogs.querySelector('button')?.focus()}
+function closeDialog(){dialogs.innerHTML='';document.body.style.overflow='';root.inert=false;document.querySelector('#workspace-shell').inert=false;modalReturn?.focus();modalReturn=null}
+function modal(markup){if(!dialogs.children.length)modalReturn=document.activeElement;dialogs.innerHTML='<div class="modal-backdrop-local"></div>'+markup;document.body.style.overflow='hidden';root.inert=true;document.querySelector('#workspace-shell').inert=true;dialogs.querySelector('button')?.focus()}
 function confirmDelete(group,id){const record=db[group].find(r=>r.id===id);modal(`<div class="dialog-content" role="dialog" aria-modal="true" aria-labelledby="delete-title"><h2 id="delete-title" class="dialog-title">Delete ${esc(record.Client||record.Display||record.FullName||record.Job)}?</h2><div class="dialog-body p-3"><p>This removes the record from your local copy. You can undo this change.</p><div class="p4-dialog-button-holder"><button class="btn btn-danger" data-delete="${esc(id)}" data-group="${group}">Delete</button><button class="btn btn-secondary" data-close>Cancel</button></div></div></div>`)}
 function renderJob(id){
  const record=visible('jobs').find(r=>r.id===id);if(!['new','shuffle'].includes(id)&&!record){go('/jobs');notify('Record not found for the selected client.');return}draft={...record,...draft};const mode=draft.mode||(id==='shuffle'?'shuffle':'regular');draft.mode=mode;
@@ -61,6 +65,7 @@ function save(){const {group,id}=parse();const form=root.querySelector('form');i
 root.addEventListener('submit',e=>{e.preventDefault();if(parse().group==='login'){const f=e.target;if(!f.reportValidity())return;if(f.elements.username.value!=='demo'||f.elements.password.value!=='demo'){notify('Use demo / demo for this local recreation.');return}f.elements.password.value='';sessionStorage.setItem('staffprofiler.demoSession','true');go('/');return}save()});
 root.addEventListener('change',e=>{if(e.target.id==='chkIsCompany')companyLabels()});
 root.addEventListener('click',e=>{
+ if(workspace.handleClick(e))return;
  if(chartUI.handleClick(e))return;
  const link=e.target.closest('a[href]');if(link){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();go(link.getAttribute('href'));return}
  const t=e.target.closest('button,[role=button]');if(!t)return;const {group}=parse();const label=t.textContent.trim();
@@ -75,9 +80,14 @@ root.addEventListener('click',e=>{
  const row=t.closest('tr');if(t.matches('.fa-briefcase')&&row){db.activeClient=row.dataset.id;persist();go('/clients');return}
  if(t.matches('.navDanger')&&row){confirmDelete(group,row.dataset.id)}
 });
-dialogs.addEventListener('click',e=>{if(chartUI.handleClick(e))return;const t=e.target.closest('button');if(!t)return;if(t.matches('[data-close],.dialog-close')){closeDialog();return}if(t.dataset.delete){const {group,delete:id}=t.dataset;const record=db[group].find(r=>r.id===id);lastDeleted={group,record};db[group]=db[group].filter(r=>r.id!==id);persist();closeDialog();render();notify('Record deleted locally.',true);return}if(/Create a (Job|Shuffle)/.test(t.textContent)){if(!visible('staff').length){closeDialog();notify('Add at least one staff member before creating a job.');return}go('/jobs/'+(t.textContent.includes('Shuffle')?'shuffle':'new'))}});
+dialogs.addEventListener('click',e=>{if(workspace.handleClick(e)||chartUI.handleClick(e))return;const t=e.target.closest('button');if(!t)return;if(t.matches('[data-close],.dialog-close')){closeDialog();return}if(t.dataset.delete){const {group,delete:id}=t.dataset;const record=db[group].find(r=>r.id===id);lastDeleted={group,record};db[group]=db[group].filter(r=>r.id!==id);persist();closeDialog();render();notify('Record deleted locally.',true);return}if(/Create a (Job|Shuffle)/.test(t.textContent)){if(!visible('staff').length){closeDialog();notify('Add at least one staff member before creating a job.');return}go('/jobs/'+(t.textContent.includes('Shuffle')?'shuffle':'new'))}});
 dialogs.addEventListener('input',e=>chartUI.handleInput(e));
+dialogs.addEventListener('change',e=>chartUI.handleChange(e));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog();if((e.key==='Enter'||e.key===' ')&&e.target.matches('i[role=button],.p4-applicant-item')){e.preventDefault();e.target.click()}if(e.key==='Tab'&&dialogs.children.length){const f=[...dialogs.querySelectorAll('button,input,select,textarea,[tabindex="0"],a[href],summary')];const first=f[0],last=f.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
 addEventListener('popstate',()=>{draft={};userTab='user-new';closeDialog();render()});
 const chartUI=createChartWorkspace({db,root,modal,closeDialog,go,notify,visible,esc});
+const tutorial=createTutorial({db,go,persist,closeDialog});
+const workspace=createWorkspace({db,root,visible,client,go,persist,esc,modal,confirmDelete,
+ copyJob:id=>{const source=visible('jobs').find(r=>r.id===id);if(!source)return;const copy=structuredClone(source);copy.id=crypto.randomUUID();copy.Job+=' (copy)';db.jobs.push(copy);persist();render();notify('Job copied locally.');},
+ openPerson:(id,group)=>chartUI.personMenu(id,group),startTour:()=>tutorial.start()});
 render();

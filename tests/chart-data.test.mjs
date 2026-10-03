@@ -21,6 +21,10 @@ test('upgrade does not resurrect a removed client',()=>{
   assert.equal(installChartExamples(db),false);
   assert.equal(db.jobs.length,0);
 });
+test('version two updates untouched examples without resurrecting deleted records',()=>{
+ const db=empty();db.chartExamplesVersion=1;db.staff=[{id:'chart-staff-1',client:'22',FullName:'Demo Person 01',CalledName:'Demo Person 01',txtBirthdate:'',demo:true},{id:'owned',FullName:'Edited Person',txtBirthdate:'02-02-1990',demo:true}];
+ installChartExamples(db);assert.equal(db.staff.length,2);assert.equal(db.jobs.length,0);assert.equal(db.staff[0].FullName,'Amelia Morgan');assert.equal(db.staff[1].FullName,'Edited Person');assert.equal(db.staff[1].txtBirthdate,'02-02-1990');
+});
 test('profile bar handles percentages, empty weights and invalid inputs',()=>{
   assert.deepEqual(profilePercentages([31,16,31,22]),[31,16,31,22]);
   assert.deepEqual(profilePercentages([0,0,0,0]),[0,0,0,0]);
