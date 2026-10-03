@@ -2,6 +2,8 @@
 
 A working local recreation of the accessible Staff Profiler V6 screens, based on signed-in browser inspection, the original styles and assets, and the supplied V6 Quick guide.
 
+[Open the live preview](https://staffprofiler.vercel.app/) · Demo login: **demo / demo**
+
 ## Open the app
 
 Use Node.js 24. No third-party packages are required.
@@ -33,6 +35,8 @@ Sign in with **demo / demo**, choose **Clients**, click the briefcase beside **T
 This sample client contains 85 anonymous example staff, three example applicants and five jobs matching the supplied screenshot workflow. Examples are added once without replacing existing records. Chart percentages and colours are clearly labelled illustrative. Real calculations await the supplied formulas; new jobs do not invent results. See [chart-calculation-contract.md](chart-calculation-contract.md) for the observed display rules and calculation handoff.
 
 Run `npm test` for migration, percentage and result-data contract checks.
+
+![Illustrative shuffle job chart](docs/chart-preview.jpg)
 
 - Original SP6 branding, captured particle artwork, styles, fonts, desktop dashboard and navigation.
 - Client creation, editing, selection, nested clients, and return to the home client.
