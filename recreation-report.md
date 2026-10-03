@@ -36,3 +36,9 @@ The effective narrow viewport was 434 CSS pixels, with no observed horizontal ov
 The GitHub edition adds a dependency-free static build, Node.js 24 configuration, a lockfile, an output-only preview and Vercel routing. The eight published files are the HTML entry point, application JavaScript, both stylesheets, templates, presets, logo and icon font. Documentation, the local server and build script remain available in the repository but are not served as deployment assets.
 
 See [README.md](README.md) for local startup, demo credentials, limitations and Vercel import settings, and [design-qa.md](design-qa.md) for visual QA details.
+
+## Follow-up: chart workflows
+
+The chart extension reproduces the screenshot route from selected client to active jobs and play-button results. It adds regular applicant results, shuffle staff results, monthly/daily mode, profile composition and score bars, person-name menus, chart timeline exploration, a report shell and a local shuffle blueprint preview. The renderer accepts validated result data separately from its anonymous presentation fixtures. New jobs have an explicit empty-result state until calculations are provided.
+
+The source login was rejected during this follow-up; private-window shortcuts did not expose a controllable private tab. The supplied screenshots and previously captured public frontend presentation components were used to reconstruct these interactions. No new live source result interactions or algorithms are claimed as verified. See [chart-calculation-contract.md](chart-calculation-contract.md) for the evidence, display rules and remaining formula inputs.

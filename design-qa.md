@@ -11,3 +11,9 @@ Known deliberate differences: static network artwork, wrapping mobile navigation
 ## GitHub and Vercel build verification
 
 On 2026-10-03, a clean `npm ci`, syntax checks and the static build passed using Node.js 24.15.0. All eight published assets were served successfully with their correct content types. Root, `/clients` and `/jobs` returned the application entry point. The built output was opened in the browser; demo sign-in, Clients navigation and a direct reload of `/clients` succeeded, with no browser error entries. The repository configuration points Vercel at the same `dist` output and supplies the application route fallback. These checks validate the local deployment artifact; they do not assert that a Vercel deployment has been created.
+
+## Chart extension
+
+The follow-up adds ten published files in total, including two chart modules. Browser checks covered Clients → select The Blennerhassett → five active jobs → open shuffle results; 15 anonymous rows and five-year timelines; daily mode with 60 cells per row; the person action menu; personal chart slider through position 254; report section expansion; shuffle blueprint selection clearing score bars; reset to sample results; staff edit navigation without saving; and regular jobs showing three applicants with no reshuffle action. Automated checks cover one-time migration preserving existing records, no resurrection of deleted examples or clients, valid percentage widths, and rejection of malformed result data.
+
+The original site login failed during this follow-up. Private-window shortcuts did not provide a controllable private tab. The new result interactions are reconstructed from the supplied screenshots and captured frontend source, with local browser verification. Live interaction parity on the original result screens remains unverified. All sample numbers are labelled illustrative, personal calculated values remain blank, and reports contain no fabricated interpretations.

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const output=path.join(root,'dist');
 const files=[
-  'index.html','app.js','app.css','templates.json','presets.json',
+  'index.html','app.js','charts.js','chart-data.js','app.css','templates.json','presets.json',
   'assets/source.css','assets/fontawesome.woff2',
   'assets/icons/staffprofiler6_white.svg'
 ];

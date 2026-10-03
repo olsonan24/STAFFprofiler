@@ -26,12 +26,21 @@ Hosting does not add a shared database or production authentication: each visito
 
 ## Working features
 
+### Explore the job charts
+
+Sign in with **demo / demo**, choose **Clients**, click the briefcase beside **The Blennerhassett**, choose **5 Active jobs**, and click a blue play button. Regular jobs show applicants; shuffle jobs show a staff timeline. The calendar switches between monthly and daily modes. Click a person's name to edit their local record, open the personal chart preview or report shell, or choose a shuffle blueprint.
+
+This sample client contains 85 anonymous example staff, three example applicants and five jobs matching the supplied screenshot workflow. Examples are added once without replacing existing records. Chart percentages and colours are clearly labelled illustrative. Real calculations await the supplied formulas; new jobs do not invent results. See [chart-calculation-contract.md](chart-calculation-contract.md) for the observed display rules and calculation handoff.
+
+Run `npm test` for migration, percentage and result-data contract checks.
+
 - Original SP6 branding, captured particle artwork, styles, fonts, desktop dashboard and navigation.
 - Client creation, editing, selection, nested clients, and return to the home client.
 - Client-specific staff, applicants, users and jobs. Records keep their client association when edited.
 - Staff and applicant details, company applicant labels, required fields and date validation.
 - User details, active date range, report contexts, datafile selections, actual single-client and multi-client presets, individual abilities, and fees. Choices survive switching tabs and reopening records.
 - Standard and shuffle job details, supervisor selection and movement of applicants or staff between selection lists.
+- Open-job result pages, coloured monthly/daily timelines, composition and score bars, person-name actions, personal chart timeline slider, report shell and local shuffle blueprint preview.
 - Local account detail editing, record deletion with confirmation and undo, and logout.
 - Mobile layout, keyboard activation, labels, dialog focus containment and Escape to close.
 
@@ -51,5 +60,7 @@ The new job details and selection forms use captured source markup. Shuffle sele
 - `assets/icons/staffprofiler6_white.svg` and `assets/fontawesome.woff2`: original local assets.
 - `server.mjs`: dependency-free server, bound to this computer's loopback address.
 - `presets.json`: exact selections observed in the two source preset buttons.
+- `charts.js`: chart pages, daily mode, person actions and personal timeline dialogs.
+- `chart-data.js`: anonymous presentation fixtures, one-time migration and result validation.
 
 To change the preview port, set the `PORT` environment variable before starting. Keep all files together. Do not open `index.html` directly: routing and templates require the local server.
