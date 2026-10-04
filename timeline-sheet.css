@@ -1,0 +1,51 @@
+/* LFS sheet geometry and row colors, with Staff Profiler surfaces and controls. */
+#dialogs .dialog-content:has(.personal-chart){width:min(1000px,calc(100vw - 40px));max-height:94vh}
+#dialogs .dialog-body:has(.personal-chart){padding:24px}
+.personal-chart .chart-time-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.chart-time-heading{margin-right:auto}.chart-time-heading strong{display:block;font:23px Georgia,serif;color:var(--deep)}
+.chart-time-heading small{font-size:10px;color:var(--muted)}
+.chart-time-controls .year-controls input{width:78px}
+.chart-time-controls .month-control{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}
+.month-control select{font-size:11px;min-height:36px;padding:6px;border:1px solid var(--line);border-radius:5px;background:#f9fbf5;color:var(--ink)}
+.sheet-view-controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:7px;margin-bottom:14px}
+.sheet-view-controls>label{display:flex;align-items:center;gap:9px;font-size:10px;color:var(--muted)}
+.sheet-view-controls input[type=range]{width:115px;accent-color:var(--green);min-height:24px;margin:0}
+.sheet-view-controls .sheet-age-control{flex:1;min-width:210px}.sheet-age-control #chart-age{flex:1;width:auto;margin:0}
+.sheet-view-controls button{font-size:10px;min-height:32px}
+.timeline-sheet-viewport{overflow:auto;max-height:calc(94vh - 200px);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9cbb5 var(--paper)}
+.timeline-report-sheet{width:794px;height:1048px;box-sizing:border-box;padding:12px;margin:0 auto;display:grid;grid-template-rows:228px 250px 228px minmax(0,1fr);gap:8px;background:#fafbf7;color:var(--timeline-black);border:1px solid #b3c4ad;border-radius:6px;text-align:left;color-scheme:light}
+.timeline-report-sheet .student-report-identity{min-width:0;display:grid;grid-template-rows:54px minmax(0,1fr)}
+.timeline-report-sheet .student-report-masthead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px}
+.timeline-report-sheet .student-report-masthead h3{font:20px Georgia,serif;color:var(--deep);margin:0 0 4px}
+.timeline-report-sheet .student-report-masthead p{font:10px/1.3 'Segoe UI',Arial,sans-serif!important;color:var(--muted);margin:0}
+.student-report-masthead>div:last-child{display:grid;gap:4px}.student-report-masthead span{font-size:9px;color:var(--muted)}
+.timeline-report-sheet .student-report-masthead strong{font:17px Georgia,serif;color:var(--timeline-black)}
+.timeline-report-sheet .print-report-summary{display:grid;grid-template-areas:'identity birth pincha' 'pmei birth pincha' 'seasons seasons seasons';grid-template-columns:1.3fr .85fr 1fr;grid-template-rows:auto 1fr auto;gap:5px 16px;padding:10px 7px 5px;min-width:0}
+.timeline-report-sheet code{display:block;white-space:pre;font:700 10px/1.3 'Courier New',Courier,monospace;color:var(--timeline-black);background:none;padding:0}
+.print-summary-identity{grid-area:identity;min-width:0;overflow:auto}.timeline-report-sheet .birth-name{font-size:11px;white-space:normal;margin:3px 0}
+.timeline-report-sheet .name-number-stack{display:grid;column-gap:2ch;width:max-content}.name-number-stack code{text-align:center}
+.print-summary-pmei{grid-area:pmei;align-self:end}.print-summary-birth{grid-area:birth;align-self:center;justify-self:center}.print-summary-pincha{grid-area:pincha;align-self:center}
+.timeline-report-sheet .report-field-label{display:block;font-size:9px;line-height:1.4;color:var(--muted);margin:0}
+.print-summary-seasons{grid-area:seasons;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding-top:5px;border-top:1px solid var(--line)}
+.print-summary-seasons code:not(:first-child){text-align:center}
+.timeline-report-sheet .timeline-chart-card{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid #b3c4ad;border-radius:9px;background:transparent}
+.timeline-report-sheet .timeline-chart-card>h3{padding:6px 4px 2px;text-align:center;font:13px/1.2 Georgia,serif;color:var(--deep);margin:0}
+.timeline-report-sheet .student-chart-paper{padding:3px 8px 8px;flex:1;min-height:0;background:transparent}
+.timeline-report-sheet .print-year-section,.timeline-report-sheet .print-month-section{width:100%;height:100%;padding:0;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0}
+.timeline-report-sheet .print-data-row{display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:center;flex:1;min-height:0}
+.timeline-report-sheet .print-character-row{display:grid;grid-template-columns:repeat(var(--print-columns),minmax(0,1fr));align-items:center;min-width:0;font:700 10px/1 'Courier New',Courier,monospace}
+.timeline-report-sheet .print-character-row>span,.timeline-report-sheet .timeline-cell-action{min-width:0;text-align:center;font:inherit;padding:1px 0;color:inherit}
+.timeline-report-sheet .print-row-label{padding-left:3px;font:700 8px/1 'Courier New',Courier,monospace}
+.timeline-report-sheet .print-year-lifetime .print-character-row{font-size:8px}
+.timeline-report-sheet .print-tone-black{color:var(--timeline-black)}.timeline-report-sheet .print-tone-red{color:var(--timeline-red)}.timeline-report-sheet .print-tone-blue{color:var(--timeline-blue)}.timeline-report-sheet .print-tone-cyan{color:var(--timeline-cyan)}.timeline-report-sheet .print-tone-green{color:var(--timeline-green)}
+.timeline-report-sheet .timeline-cell-action{border:0;background:transparent;border-radius:0;min-height:0;width:100%;cursor:pointer}
+.timeline-report-sheet .timeline-cell-action:hover,.timeline-report-sheet .timeline-cell-action:focus-visible{background:#e3ecdb;outline:1px solid var(--green);outline-offset:-1px}
+.timeline-report-sheet .timeline-cell-action[aria-pressed=true]{background:#e3ecdb;outline:1px solid var(--green);outline-offset:-1px}
+.timeline-report-sheet .print-month-section{position:relative}
+.timeline-report-sheet .print-month-section::after{content:'';position:absolute;left:calc((100% - 30px)/3);width:calc((100% - 30px)/3);top:22px;bottom:21px;border:1px solid var(--green);pointer-events:none}
+.timeline-report-sheet .print-month-years,.timeline-report-sheet .print-month-ages{width:calc(100% - 30px);display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font:700 10px/1.3 'Courier New',Courier,monospace;padding:4px 0;color:var(--timeline-black)}
+.personal-chart .personal-profile{padding:12px 0;margin:0;border-bottom:0}.personal-chart .personal-profile>div{width:110px}
+.personal-chart .personal-details{margin:0}.personal-chart .personal-details dl{grid-template-columns:130px 1fr;margin-bottom:12px}
+.personal-chart .personal-details dd small{display:block;margin-top:3px;font-size:10px;color:var(--muted)}
+.personal-chart .personal-provenance{margin:8px 0 0;font-size:9px!important}
+@media(max-width:680px){#dialogs .dialog-body:has(.personal-chart){padding:20px 14px}.chart-time-controls{gap:10px!important}.chart-time-heading{width:100%}.chart-time-controls .year-controls{margin-left:0}.sheet-view-controls{gap:8px 14px;padding:8px}.sheet-view-controls .sheet-age-control{width:100%;flex:auto}.timeline-sheet-viewport{padding:6px;max-height:calc(94vh - 250px)}.personal-chart .personal-profile{gap:7px}.personal-chart .personal-profile>div{width:100%}.personal-chart .personal-details dl{grid-template-columns:1fr}}

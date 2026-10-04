@@ -1,3 +1,4 @@
 * text=auto eol=lf
 vendor/lfs/**/*.ts -text
+vendor/lfs/reference-ui/** -text
 *.woff2 binary

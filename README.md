@@ -52,6 +52,7 @@ Reports display available numeric values; narrative interpretations and PDF expo
 - `workspace.js`, `design.css`, `icons.js`: navigation, redesigned views, forms, and design system.
 - `tutorial.js`: guided click-through.
 - `charts.js`, `personal-chart.js`: results, tooltips, person actions, and personal chart views.
+- `timeline-sheet.js`, `timeline-sheet.css`: the LFS continuous chart sheet, original chart text colours, and branded controls.
 - `engine-adapter.ts`, `compile-engine.mjs`, `vendor/lfs/`: source-preserving calculation integration.
 - `pmei.js`: full birth name letter counts and exact PMEI composition percentages, independent of birthdates and matching results.
 - `chart-data.js`: fictional sample data and validated matching-result contract.
@@ -61,3 +62,5 @@ Reports display available numeric values; narrative interpretations and PDF expo
 Original inspection evidence is described in `recreation-report.md`; newer verification is recorded in `design-qa.md`.
 
 PMEI pills use unrounded name composition percentages in Physical → Mental → Emotional → Intuitive order. Hover for letter counts and displayed percentages; zero counts have zero width. Missing birth names leave the pill empty. Cross-matching and Genius Factor do not affect composition. After `npm start`, the development-only verification page at http://127.0.0.1:4186/tests/fixtures/pmei.html exercises both percentage examples and the actual job-results component without saving records. It is excluded from the deployment build.
+
+Personal charts follow LFS's continuous report layout: identity calculations, 30 yearly columns, a three-year / 36-month summary, and 80 extended yearly columns. Chart letters and digits retain the exact LFS screen colours; sheet borders, surfaces, controls, and selected-month indicators use Staff Profiler branding. Reduced chart digits retain complete arithmetic in tooltips and Full calculation details. Choose a year or month, explore by age, fit the complete sheet, or enlarge it for reading. Five original presentation files are preserved under `vendor/lfs/reference-ui` with hashes in `vendor/lfs/presentation-manifest.json`; these references are excluded from the published build. A fictional, non-persisted verification chart is available locally at http://127.0.0.1:4186/tests/fixtures/personal-chart.html.

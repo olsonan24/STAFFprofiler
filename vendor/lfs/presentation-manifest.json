@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/olsonan26/LFS-SOFTWARE",
+  "commit": "463d8919faae0210a47eb16395285652c247b993",
+  "files": [
+    {
+      "file": "reference-ui/src/components/StudentTimeline.tsx",
+      "source": "src/components/StudentTimeline.tsx",
+      "sha256": "3fb5f928ee1e53fe943ded0ccf6374ed835b40be023ab96fd48ad42274fadc9a"
+    },
+    {
+      "file": "reference-ui/src/components/StudentTimeline.css",
+      "source": "src/components/StudentTimeline.css",
+      "sha256": "09bfdf328e04c13ff61baf81a3c8469223471bb0f159d613928f05c9570720a2"
+    },
+    {
+      "file": "reference-ui/src/vendor/student-charts/Timeline.tsx",
+      "source": "src/vendor/student-charts/Timeline.tsx",
+      "sha256": "e3940a8af846fc8fe5b103f982006973242e6d1d0442fcd91cad2c531c0c12bb"
+    },
+    {
+      "file": "reference-ui/src/vendor/student-charts/ReportIdentity.tsx",
+      "source": "src/vendor/student-charts/ReportIdentity.tsx",
+      "sha256": "8c380a02530e9311fc85a542a3a8fb60c8f618912ef7e87f4d3db0671a32e287"
+    },
+    {
+      "file": "reference-ui/src/vendor/student-charts/compounds.ts",
+      "source": "src/vendor/student-charts/compounds.ts",
+      "sha256": "8e04293d17d1b021031cdb6161f1d7d90f65b92856a8644a436fe425f7e8efba"
+    }
+  ]
+}

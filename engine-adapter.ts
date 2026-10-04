@@ -30,3 +30,27 @@ export function buildPersonChart(person: {FullName?:string;txtBirthdate?:string}
   const weights=PMEI_PLANES.map(plane=>pmei[plane].count);
   return {identity,report,years,focus:years.find(y=>y.calendarYear===focusYear)!,pmei,weights};
 }
+
+// The LFS StudentTimeline's full-sheet data model: 30 annual columns,
+// three monthly years, and 80 extended columns. Its letter rows come from
+// Report.getYearSet; its numeric rows use the canonical annual/monthly roots.
+export function buildTimelineChart(person: {FullName?:string;txtBirthdate?:string},focusYear=new Date().getFullYear()) {
+  const calc=buildPersonChart(person,focusYear,0);
+  const {identity,report}=calc;
+  const focusAge=focusYear-identity.year;
+  const start=Math.max(0,focusAge-14),extendedStart=Math.max(0,focusAge-40);
+  const first=Math.max(0,Math.min(start,extendedStart,focusAge-1));
+  const last=Math.max(start+29,extendedStart+79,focusAge+2);
+  const dob=`${identity.year}-${String(identity.month).padStart(2,'0')}-${String(identity.day).padStart(2,'0')}`;
+  const annual=generateAnnualTimeMap(identity.name,dob,identity.year+first,identity.year+last+1,'YEAR');
+  const stateFor=(year:number)=>annual.find(state=>state.calendarYear===year);
+  const section=(offset:number,length:number)=>({
+    start:offset,length,names:report.getYearSet(offset,length).names,
+    states:Array.from({length},(_,i)=>stateFor(identity.year+offset+i)!)
+  });
+  const monthly=[focusYear-1,focusYear,focusYear+1].map(year=>{
+    const state=stateFor(year);
+    return {year,age:year-identity.year,months:state?generateMonthlyCalendar(state,stateFor(year+1)):[]};
+  });
+  return {...calc,focusAge,yearly:section(start,30),extended:section(extendedStart,80),monthly};
+}
