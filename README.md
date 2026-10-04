@@ -53,8 +53,11 @@ Reports display available numeric values; narrative interpretations and PDF expo
 - `tutorial.js`: guided click-through.
 - `charts.js`, `personal-chart.js`: results, tooltips, person actions, and personal chart views.
 - `engine-adapter.ts`, `compile-engine.mjs`, `vendor/lfs/`: source-preserving calculation integration.
+- `pmei.js`: full birth name letter counts and exact PMEI composition percentages, independent of birthdates and matching results.
 - `chart-data.js`: fictional sample data and validated matching-result contract.
 - `templates.json`, `presets.json`, `assets/source.css`: captured form structure and original selections retained for workflow fidelity.
 - `build.mjs`, `server.mjs`, `vercel.json`: static deployment and loopback preview.
 
 Original inspection evidence is described in `recreation-report.md`; newer verification is recorded in `design-qa.md`.
+
+PMEI pills use unrounded name composition percentages in Physical → Mental → Emotional → Intuitive order. Hover for letter counts and displayed percentages; zero counts have zero width. Missing birth names leave the pill empty. Cross-matching and Genius Factor do not affect composition. After `npm start`, the development-only verification page at http://127.0.0.1:4186/tests/fixtures/pmei.html exercises both percentage examples and the actual job-results component without saving records. It is excluded from the deployment build.

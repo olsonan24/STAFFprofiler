@@ -29,4 +29,10 @@ The chart release deployed successfully through the existing GitHub/Vercel integ
 - All 11 data/calculation checks pass, including pinned source hashes, 66/34 raw arithmetic, full reduction trails, monthly carry rules, date validation, source age convention, and year boundaries. Static build passes with no environment variables.
 - Source identity data in the demo is fictional. Personal values are calculated; matching scores, colours, and aggregate bars remain illustrative. Original Zelensky inputs and matching formulas are not verified. Narrative reports, PDFs, shared persistence, and production account services remain pending.
 
-## Earlier recreation evidence
+## PMEI composition verification — 2026-10-03
+
+- Added one canonical full birth name calculation independent of birthdates. Removed the job-results fallback to sample profile weights. Preserved existing pill styles, colors, order, matching fixtures, tutorial, and all eight vendor source hashes.
+- All 18 automated data/calculation checks, syntax checks, and the 17-file deployment build pass. New tests cover every A–Z letter, counts rather than digit sums, both requested fixtures, count/percentage invariants, ignored punctuation and case, empty names, full birth name versus called name, and unrounded rendered width attributes.
+- Browser verification used the production composition and job-results components in `tests/fixtures/pmei.html`. At 360 CSS pixels, 3/7/6/2 rendered approximately 60/140/120/40 pixels; 2/0/12/6 rendered exactly 36/0/216/108 pixels. Both job rows also used the same exact width attributes at the existing 78-pixel size. Browser layout quantization stayed below 0.05 percentage points; Mental in the second fixture was exactly zero pixels. Its birthdate was deliberately absent. A missing name rendered four zero-width segments instead of sample values.
+- Verified local demo sign-in, client selection, opening shuffle results, personal chart values and next-year controls, switching monthly/daily modes, and tutorial steps 1/2 with Exit restoring the starting results page. No browser error entries were reported. Screenshot: `docs/pmei-verification.jpg`. The fixture creates no persisted records and is excluded from `dist`.
+- Restarted the loopback preview at port 4186 from the actual Git repository after discovering the previous process served an older copy.

@@ -6,7 +6,9 @@ Staff Profiler's **PYE** label maps to LFS **ESS**. Annual essence sums the ordi
 
 The adapter requires a valid nonfuture birthdate in DD-MM-YYYY or DD/MM/YYYY and a name normalised to A-Z words. It prevents the upstream parser's invalid-date fallback. Legacy Report receives DD/MM/YYYY; the annual core receives ISO YYYY-MM-DD to prevent ambiguous slash dates swapping day and month. Annual letter age follows the source's January calendar convention. The chart supports birth year through 254 years after birth.
 
-P/M/E/I bars use the student's name digit occurrence groups: Physical 4/5, Mental 1/8, Emotional 2/3/6, Intuitive 7/9. Raw counts are converted into percentages of their total. Equivalence to the original private Staff Profiler T1-T4 values is not yet verified. Source flags are not used for criminology interpretations or employment conclusions.
+P/M/E/I composition uses the full birth name's A–Z letter occurrences with Pythagorean values: Physical 4/5, Mental 1/8, Emotional 2/3/6, Intuitive 7/9. `calculatePMEI` in `pmei.js` ignores capitalization, spaces, hyphens, apostrophes, punctuation, and other non A–Z characters. Each letter contributes exactly one count to one plane; an invariant checks that the counts sum to the number of name letters. Each width is count / total letters × 100, without rounding. Only tooltip/detail text is rounded. Zero counts have zero width; no eligible letters produces an empty pill with an unavailable label.
+
+Composition depends only on `FullName`, never `CalledName`, birthdate validity, result weights, blueprint selection, Genius Factor, cross-matching, or experimental Influence rules. The personal-chart adapter and job-results view consume the same calculation. Annual and monthly values retain their existing identity validation and preserved LFS sources. Equivalence to the original private Staff Profiler T1-T4 values is not yet verified. Source flags are not used for criminology interpretations or employment conclusions.
 
 ## Separate matching-result contract
 
@@ -19,6 +21,8 @@ A job's optional `ResultData` object accepts:
 - `illustrative`: whether these are sample values.
 
 Each code is an integer 0–16 with final digit 0–6. Codes above 9 receive rounded cells. Score bars preserve full and partial percentages. The timeline covers five years centred on the current year; daily mode covers today minus 30 days through today plus 29 days. Daily tooltips show the corresponding month's personal values; no personal-day formula is claimed.
+
+Row weights remain accepted for compatibility with the result-data format, but the composition pill always uses the linked person's full birth name. It never falls back to illustrative result weights when personal chart inputs are incomplete.
 
 The original frontend's colours and bars establish presentation rules, not the matching algorithm. Its T1-T4/TT relationship, Score/Part formulas, monthly and daily matching codes, annual matching bands, aggregate bars, and reference-person rescoring still require an authoritative formula and a small input/output fixture.
 
