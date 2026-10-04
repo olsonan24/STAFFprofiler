@@ -22,7 +22,7 @@
 .timeline-report-sheet .student-report-masthead strong{font:17px Georgia,serif;color:var(--timeline-black)}
 .timeline-report-sheet .print-report-summary{display:grid;grid-template-areas:'identity birth pincha' 'pmei birth pincha' 'seasons seasons seasons';grid-template-columns:1.3fr .85fr 1fr;grid-template-rows:auto 1fr auto;gap:5px 16px;padding:10px 7px 5px;min-width:0}
 .timeline-report-sheet code{display:block;white-space:pre;font:700 10px/1.3 'Courier New',Courier,monospace;color:var(--timeline-black);background:none;padding:0}
-.print-summary-identity{grid-area:identity;min-width:0;overflow:auto}.timeline-report-sheet .birth-name{font-size:11px;white-space:normal;margin:3px 0}
+.print-summary-identity{grid-area:identity;min-width:0;overflow:auto}.timeline-report-sheet .print-name-lines{width:max-content}.timeline-report-sheet .print-name-lines code{font-size:11px;white-space:pre}.timeline-report-sheet .birth-name{margin:3px 0}
 .timeline-report-sheet .name-number-stack{display:grid;column-gap:2ch;width:max-content}.name-number-stack code{text-align:center}
 .print-summary-pmei{grid-area:pmei;align-self:end}.print-summary-birth{grid-area:birth;align-self:center;justify-self:center}.print-summary-pincha{grid-area:pincha;align-self:center}
 .timeline-report-sheet .report-field-label{display:block;font-size:9px;line-height:1.4;color:var(--muted);margin:0}

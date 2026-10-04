@@ -49,7 +49,7 @@ function identity(calc,date) {
   return `<section class="student-report-identity" aria-label="Chart identity and birth calculations">
     <header class="student-report-masthead"><div><h3>Lettrology Timeline</h3><p>Complete chart report · ${esc(date)}</p></div><div><span>Ultimate goal</span><strong>UG: ${esc(report.ultimateGoal)}</strong></div></header>
     <div class="print-report-summary">
-      <div class="print-summary-identity"><code title="Heart’s desire: ${esc(report.hdcTotal)}">${esc(report.hdc)}  ${esc(report.hdcTotal)}</code><code class="birth-name">${esc(identity.name)}</code>
+      <div class="print-summary-identity"><div class="print-name-lines"><code title="Heart’s desire: ${esc(report.hdcTotal)}">${esc(report.hdc)}  ${esc(report.hdcTotal)}</code><code class="birth-name">${esc(identity.name)}</code></div>
       <div class="name-number-stack" style="grid-template-columns:repeat(${groups.length},max-content) max-content" aria-label="Name numbers and centered reductions">${groups.map((value,i)=>`<code style="grid-column:${i+1};grid-row:1" title="${esc(report.names[i])} letter values">${value}</code>`).join('')}<code style="grid-column:${groups.length+1};grid-row:1">${esc(report.fullLettersTotal)}</code>${totals.map((value,i)=>`<code style="grid-column:${i+1};grid-row:2">${esc(value)}</code>`).join('')}</div></div>
       <div class="print-summary-pmei"><span class="report-field-label">PMEI</span>${report.pmei.map((value,i)=>`<code>${['P','M','E','I'][i]} ${esc(value)}</code>`).join('')}</div>
       <div class="print-summary-birth"><span class="report-field-label">Birthday (day / month / year)</span><code>${identity.dob}</code><code>${esc(report.birthForce)}</code></div>
