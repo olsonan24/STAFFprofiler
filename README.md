@@ -21,8 +21,8 @@ Check locally with `npm run check`, `npm test`, `npm run build`, then `npm run p
 1. Choose **The Blennerhassett** in the permanent client selector to explore the sample workspace.
 2. Open **Clients** and select **Active jobs**, or use **Jobs** in the sidebar.
 3. Open a placement or shuffle job. Use Monthly / Daily to switch the timeline, and search to find a person.
-4. Hover or focus a month for PYE / PY and monthly values. Click it for full arithmetic details.
-5. Select a person's name, then **View their chart**. Explore annual values, full reductions, and monthly detail using the year controls or age slider.
+4. Hover or focus a month for PYE / PY and monthly values. Click it for chart values.
+5. Select a person's name, then **View their chart**. Explore annual and monthly values using the year controls or age slider.
 6. Start the guided walkthrough from **Take a tour**, the sidebar tutorial card, or **Help**.
 
 Sample people and birthdates are fictional. Upgrades preserve user-created records and do not re-create deleted examples.
@@ -42,7 +42,7 @@ Sample people and birthdates are fictional. Upgrades preserve user-created recor
 
 Eight arithmetic source files are preserved from [LFS-SOFTWARE](https://github.com/olsonan26/LFS-SOFTWARE/tree/463d8919faae0210a47eb16395285652c247b993), with original paths and SHA-256 hashes in `vendor/lfs/source-manifest.json`. The adapter validates identity inputs and sends an unambiguous ISO date to the annual engine while retaining the report's DD/MM/YYYY convention. No criminology interface, datasets, narratives, or person dossiers are imported.
 
-The LFS chart engine establishes **personal chart values**. Staff Profiler's compatibility scores, matching colours, aggregate bars, and reshuffle scoring remain illustrative or pending: they are a separate calculation contract. New jobs do not invent matching results. See `chart-calculation-contract.md`.
+The LFS chart engine establishes **personal chart values**. Job timeline colours and birthday leaves now follow the user's chart indicator rules, documented in `chart-calculation-contract.md`. Compatibility now follows the user-approved directional model supplied on 2026-10-08: independent weighted Called/Whole Name bars, seven direct layers, weighted cross-layer matching, and persistent reference shuffling. These are model scores, not verified SP6 scoring. The summary graph displays each compared person’s overall weighted score against the current reference. Compatibility views display numerical results only.
 
 Reports display available numeric values; narrative interpretations and PDF export are not connected. Save & Run, production authentication, account password changes, email delivery, live permission enforcement, and shared cloud data require separate services. Saved permissions and fees are demo settings; they neither grant real access nor bill anyone.
 
@@ -52,10 +52,12 @@ Reports display available numeric values; narrative interpretations and PDF expo
 - `workspace.js`, `design.css`, `icons.js`: navigation, redesigned views, forms, and design system.
 - `tutorial.js`: guided click-through.
 - `charts.js`, `personal-chart.js`: results, tooltips, person actions, and personal chart views.
+- `pattern-indicators.js`: chart-derived red/yellow/green cells, birthday leaves, and orange PY bars; independent of matching scores.
 - `timeline-sheet.js`, `timeline-sheet.css`: the LFS continuous chart sheet, original chart text colours, and branded controls.
 - `engine-adapter.ts`, `compile-engine.mjs`, `vendor/lfs/`: source-preserving calculation integration.
 - `pmei.js`: full birth name letter counts and exact PMEI composition percentages, independent of birthdates and matching results.
-- `chart-data.js`: fictional sample data and validated matching-result contract.
+- `compatibility.js`, `compatibility-view.js`: versioned directional matrix, weights, comparison/ranking engine, two green bars and expandable details.
+- `chart-data.js`: fictional sample records and the legacy supplied-result contract.
 - `templates.json`, `presets.json`, `assets/source.css`: captured form structure and original selections retained for workflow fidelity.
 - `build.mjs`, `server.mjs`, `vercel.json`: static deployment and loopback preview.
 
@@ -63,4 +65,4 @@ Original inspection evidence is described in `recreation-report.md`; newer verif
 
 PMEI pills use unrounded name composition percentages in Physical → Mental → Emotional → Intuitive order. Hover for letter counts and displayed percentages; zero counts have zero width. Missing birth names leave the pill empty. Cross-matching and Genius Factor do not affect composition. After `npm start`, the development-only verification page at http://127.0.0.1:4186/tests/fixtures/pmei.html exercises both percentage examples and the actual job-results component without saving records. It is excluded from the deployment build.
 
-Personal charts follow LFS's continuous report layout: identity calculations, 30 yearly columns, a three-year / 36-month summary, and 80 extended yearly columns. Chart letters and digits retain the exact LFS screen colours; sheet borders, surfaces, controls, and selected-month indicators use Staff Profiler branding. Reduced chart digits retain complete arithmetic in tooltips and Full calculation details. Choose a year or month, explore by age, fit the complete sheet, or enlarge it for reading. Five original presentation files are preserved under `vendor/lfs/reference-ui` with hashes in `vendor/lfs/presentation-manifest.json`; these references are excluded from the published build. A fictional, non-persisted verification chart is available locally at http://127.0.0.1:4186/tests/fixtures/personal-chart.html.
+Personal charts follow LFS's continuous report layout: identity calculations, 30 yearly columns, a three-year / 36-month summary, and 80 extended yearly columns. Chart letters and digits retain the exact LFS screen colours; sheet borders, surfaces, controls, and selected-month indicators use Staff Profiler branding. Reduced chart digits show compact compound values in tooltips and the Chart values panel. Choose a year or month, explore by age, fit the complete sheet, or enlarge it for reading. Five original presentation files are preserved under `vendor/lfs/reference-ui` with hashes in `vendor/lfs/presentation-manifest.json`; these references are excluded from the published build. A fictional, non-persisted verification chart is available locally at http://127.0.0.1:4186/tests/fixtures/personal-chart.html.

@@ -3,6 +3,8 @@ import {Report, normalizeName} from './vendor/lfs/student/numerology.ts';
 import {generateAnnualTimeMap} from './vendor/lfs/core/lettrology-engine/annualEngine.ts';
 import {generateMonthlyCalendar} from './vendor/lfs/core/lettrology-engine/monthlyEngine.ts';
 import {calculatePMEI,PMEI_PLANES} from './pmei.js';
+import {letters,hdc,calcString,getWord} from './vendor/lfs/student/numerology.ts';
+import {reduceWithTrail} from './vendor/lfs/core/lettrology-engine/compoundTrail.ts';
 export {reduceWithTrail,formatCompound} from './vendor/lfs/core/lettrology-engine/compoundTrail.ts';
 export {calculateEssence,calculatePersonalYear,calculateCalendarYear} from './vendor/lfs/core/lettrology-engine/annualEngine.ts';
 export {calculatePersonalMonth,calculatePersonalMonthEssence,calculateMonthlyCombiner} from './vendor/lfs/core/lettrology-engine/monthlyEngine.ts';
@@ -16,6 +18,20 @@ export function validatedIdentity(person: {FullName?:string;txtBirthdate?:string
   const date=new Date(year,month-1,day);
   if(year<1000||date.getFullYear()!==year||date.getMonth()!==month-1||date.getDate()!==day||date>new Date())throw new Error('Enter a valid birthdate that is not in the future.');
   return {name,dob:value,day,month,year};
+}
+
+// Identity values for matching remain available independently of a birthdate.
+// Reuse the student report's letter, vowel and date totals, never ordinal essence totals.
+export function buildCompatibilityIdentity(person: {id?:string;FirstName?:string;FullName?:string;CalledName?:string;txtBirthdate?:string}) {
+  const name=(value:string)=>{const normalized=normalizeName(value||'').toUpperCase();return normalized&&/^[A-Z ]+$/.test(normalized)?normalized:null;};
+  const whole=name(person.FullName||''),called=name(person.CalledName||'');
+  const first=person.FirstName?name(person.FirstName):whole?getWord(whole,1):null;
+  const value=(source:string|null,vowel=false)=>{if(!source)return null;const raw=calcString(vowel?hdc(source,3):letters(source),true);return raw?{...reduceWithTrail(raw),source}:null;};
+  const wholeValue=value(whole);
+  let dob:ReturnType<typeof validatedIdentity>|null=null;
+  try{dob=validatedIdentity({...person,FullName:whole||'A'});}catch{}
+  const dateValue=dob?{...reduceWithTrail(calcString(dob.dob,true)),source:dob.dob}:null;
+  return {id:person.id,positions:{first:value(first),called:value(called),whole:wholeValue,heart:value(whole,true),day:dob?{...reduceWithTrail(dob.day),source:String(dob.day)}:null,birth:dateValue,goal:wholeValue&&dateValue?{...reduceWithTrail(wholeValue.raw+dateValue.raw),source:`${whole} / ${dateValue.source}`}:null}};
 }
 export function buildPersonChart(person: {FullName?:string;txtBirthdate?:string},focusYear=new Date().getFullYear(),span=12) {
   const identity=validatedIdentity(person);

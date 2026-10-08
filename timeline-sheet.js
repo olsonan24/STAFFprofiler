@@ -7,7 +7,7 @@ const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('"','&quot
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const annualRows=[['ESS','ess','blue'],['COM','com','cyan'],['PY','py','blue'],['CY','cy','green']];
 const monthlyRows=[['ESS','ess','red'],['PME','pme','blue'],['MCOM','mcom','cyan'],['PM','pm','blue']];
-const compoundTitle=(label,value,date)=>`${date} · ${label}: ${formatCompound(value)}${value.rawFormula?' · '+value.rawFormula:''}`;
+const compoundTitle=(label,value,date)=>`${date} · ${label}: ${formatCompound(value)}`;
 
 function row(values,tone,label='',titles=[],actions=[]) {
   return `<div class="print-data-row" data-row="${label}"><div class="print-character-row print-tone-${tone}" style="--print-columns:${values.length}">${values.map((value,i)=>actions[i]?`<button class="timeline-cell-action" ${actions[i]} title="${esc(titles[i])}" aria-label="${esc(titles[i])}">${esc(value)||'&nbsp;'}</button>`:`<span${titles[i]?` title="${esc(titles[i])}"`:''}>${esc(value)||'&nbsp;'}</span>`).join('')}</div><span class="print-row-label print-tone-${tone}">${label}</span></div>`;

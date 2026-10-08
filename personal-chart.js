@@ -14,8 +14,8 @@ export function createPersonalCharts({personFor,dialog,esc}) {
   const sheet=calc=>renderTimelineSheet(calc,{personId:selectedPerson,selectedMonth});
   function details(calc){
     const annual=calc.focus,month=calc.monthly[1].months[selectedMonth-1];
-    const values=rows=>rows.map(([label,value])=>`<dt>${label}</dt><dd>${esc(formatCompound(value))}<small>${esc(value.rawFormula)}</small></dd>`).join('');
-    return `<details><summary>Full calculation details · ${focusYear} / ${months[selectedMonth-1]}</summary><dl>${values([['ESS / PYE',annual.ess],['COM',annual.com],['PY',annual.py],['CY',annual.cy],['PME',month.pme],['MCOM',month.mcom],['PM',month.pm]])}</dl><p>Chart rows show the source’s reduced digits. Hover a digit to see its complete reduction and arithmetic. ESS is labelled PYE in job results. Letter rows retain the LFS student chart’s name cycles; annual and monthly values retain the LFS engine’s calendar convention.</p></details>`;
+    const values=rows=>rows.map(([label,value])=>`<dt>${label}</dt><dd>${esc(formatCompound(value))}</dd>`).join('');
+    return `<details><summary>Chart values · ${focusYear} / ${months[selectedMonth-1]}</summary><dl>${values([['ESS / PYE',annual.ess],['COM',annual.com],['PY',annual.py],['CY',annual.cy],['PME',month.pme],['MCOM',month.mcom],['PM',month.pm]])}</dl><p>Chart rows show the source’s reduced digits. Hover a digit to see its value. ESS is labelled PYE in job results. Letter rows retain the LFS student chart’s name cycles; annual and monthly values retain the LFS engine’s calendar convention.</p></details>`;
   }
   function fit(){
     const viewport=document.querySelector('#personal-chart-viewport'),paper=viewport?.querySelector('.timeline-report-sheet');if(!paper)return;
