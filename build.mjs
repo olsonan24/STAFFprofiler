@@ -6,10 +6,24 @@ import './compile-engine.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const output=path.join(root,'dist');
 const files=[
-  'index.html','app.js','charts.js','compatibility.js','compatibility-view.js','pattern-indicators.js','personal-chart.js','person-report.js','report-descriptions.js','timeline-sheet.js','chart-data.js','blennerhassett-staff.js','world-leaders-staff.js','pmei.js','app.css','design.css','timeline-sheet.css','workspace.js','tutorial.js','icons.js','assets/chart-engine.js','templates.json','presets.json',
+  'index.html','app.js','charts.js','compatibility.js','compatibility-view.js','pattern-indicators.js','pressure-index.js','pressure-dashboard.js','personal-chart.js','person-report.js','report-descriptions.js','timeline-sheet.js','chart-data.js','blennerhassett-staff.js','world-leaders-staff.js','pmei.js','app.css','design.css','timeline-sheet.css','pressure-dashboard.css','workspace.js','tutorial.js','icons.js','assets/chart-engine.js','templates.json','presets.json',
   'assets/source.css','assets/fontawesome.woff2',
   'assets/icons/staffprofiler6_white.svg'
 ];
+// Fail the build if a page or JS module refers to a local asset that is not
+// shipped in dist. A successful syntax check alone cannot catch 404 imports.
+const included=new Set(files);
+for(const file of files){
+  const source=(await fs.readFile(path.join(root,file))).toString('utf8');
+  const refs=[];
+  if(file.endsWith('.js'))for(const match of source.matchAll(/\b(?:import|export)\s+(?:[^'"\n]*?\s+from\s*)?['"]([^'"]+)['"]/g))refs.push(match[1]);
+  if(file==='index.html')for(const match of source.matchAll(/(?:src|href)="(\/[^"]+)"/g))refs.push(match[1]);
+  for(const ref of refs){
+    if(!ref.startsWith('.')&&!ref.startsWith('/'))continue;
+    const resolved=ref.startsWith('/')?ref.slice(1):path.posix.normalize(path.posix.join(path.posix.dirname(file),ref));
+    if(!included.has(resolved))throw new Error(`Missing deployment asset: ${file} imports ${ref}, but ${resolved} is not in the build manifest.`);
+  }
+}
 // Read and validate everything before replacing the generated output.
 const contents=await Promise.all(files.map(file=>fs.readFile(path.join(root,file))));
 for(const filename of ['templates.json','presets.json']) {
