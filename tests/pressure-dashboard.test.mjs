@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createChartWorkspace} from '../charts.js';
+
+function setup(){
+  const people=[
+    {id:'staff-a',client:'test',FullName:'Oliver Lewis',CalledName:'Oliver Lewis',CountryLocation:'Australia',txtBirthdate:'12-12-1981'},
+    {id:'staff-b',client:'test',FullName:'Amelia Morgan',CalledName:'Amelia Morgan',CountryLocation:'New Zealand',txtBirthdate:'01-01-1970'}
+  ];
+  const db={activeClient:'test',staff:people,applicants:[],account:{ShowTimelineCalculations:true}};
+  const host={innerHTML:'',className:''},listeners={};
+  const root={
+    querySelector:selector=>selector==='[data-results-host]'?host:null,
+    querySelectorAll:()=>[],
+    addEventListener:(type,listener)=>{listeners[type]=listener}
+  };
+  globalThis.addEventListener=()=>{};
+  const chart=createChartWorkspace({
+    db,root,modal:()=>{},closeDialog:()=>{},go:()=>{},notify:()=>{},visible:()=>people,
+    esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+    canVerifyTimeline:()=>true,persist:()=>true
+  });
+  const job={id:'test-job',Job:'Staff Analysis',mode:'shuffle',StaffID:'staff-a','job-selection-ids':people.map(p=>p.id)};
+  chart.render(job);
+  const action=(chartAction,other={})=>chart.handleClick({preventDefault(){},target:{closest:()=>({dataset:{chartAction,...other}})}});
+  const change=(attr,value)=>chart.handleChange({target:{value,matches:s=>s==='['+attr+']'}});
+  return {host,chart,action,change};
+}
+
+test('overview includes computed pressure chart aligned inside the existing 60-month timeline',()=>{
+  const {host}=setup();
+  const html=host.innerHTML;
+  assert.match(html,/class="company-pressure-row"/);
+  assert.match(html,/Company<br>Pattern Pressure/);
+  assert.match(html,/Monthly concentration of existing Lettrology alerts/);
+  assert.equal((html.match(/data-chart-action="select-pressure-month"/g)||[]).length,60);
+  assert.equal((html.match(/data-pressure-index="/g)||[]).length,60);
+  assert.match(html,/Overall compatibility/);
+  assert.match(html,/People Under Pressure/);
+});
+
+test('month selection, graph metrics, and year navigation remain connected to the overview',()=>{
+  const {host,action,change}=setup();
+  action('select-pressure-month',{pressureIndex:'10'});
+  assert.match(host.innerHTML,/data-pressure-index="10" aria-label=/);
+  assert.match(host.innerHTML,/data-pressure-index="10"[^>]*aria-pressed="true"/);
+  change('data-chart-pressure-metric','redCount');
+  assert.match(host.innerHTML,/Red-alert people/);
+  action('pressure-later');
+  assert.match(host.innerHTML,/data-chart-action="pressure-earlier"/);
+  assert.match(host.innerHTML,/data-chart-action="select-pressure-month"/);
+});
+
+test('People Under Pressure filters and month picker display individual model results',()=>{
+  const {host,action,change}=setup();
+  action('pressure-people');
+  assert.match(host.innerHTML,/class="pressure-focus"/);
+  assert.match(host.innerHTML,/data-chart-pressure-period/);
+  assert.match(host.innerHTML,/data-chart-pressure-filter/);
+  assert.match(host.innerHTML,/Calculation coverage/);
+  change('data-chart-pressure-filter','all');
+  assert.match(host.innerHTML,/Oliver Lewis/);
+  assert.match(host.innerHTML,/Amelia Morgan/);
+  assert.match(host.innerHTML,/data-chart-action="open-pressure-person"/);
+  action('pressure-overview');
+  assert.match(host.innerHTML,/class="company-pressure-row"/);
+});
