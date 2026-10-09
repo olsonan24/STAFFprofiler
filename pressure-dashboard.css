@@ -1,0 +1,78 @@
+/* Company Pattern Pressure dashboard — modeled directly from the monthly alert colors */
+.company-pressure-row{background:linear-gradient(130deg,#f7faf5,#fff);border-bottom:1px solid #dfe8de}
+.company-pressure-row>th,.company-pressure-row>td{padding:20px 12px!important;text-align:left!important;vertical-align:middle!important;position:static}
+.company-pressure-row .pressure-copy{padding-left:20px!important;vertical-align:top!important}
+.pressure-kicker{display:block;font-size:9px;font-weight:800;letter-spacing:1.5px;color:#6a886a}
+.pressure-copy h3{font:600 23px/1.14 Georgia,serif;letter-spacing:-.5px;color:#244737;margin:13px 0}
+.pressure-copy p{font-size:11px;color:#697969;line-height:1.5;max-width:210px;margin:0 0 15px}
+.pressure-copy strong{display:block;font:700 28px/1.2 system-ui,sans-serif;color:#225c42}
+.pressure-copy small{font-size:10px;display:block;color:#617865;line-height:1.6}
+.pressure-plot-cell{padding-left:3px!important;padding-right:3px!important}
+.pressure-plot-head{display:flex;justify-content:space-between;align-items:center;color:#45624f;font-weight:700;font-size:11px;margin:0 0 8px}
+.pressure-plot-head span:last-child{font-size:10px;color:#708575}
+.pressure-plot{display:flex;gap:8px;height:204px;min-height:204px}
+.pressure-axis{display:flex;flex-direction:column;justify-content:space-between;font:10px/1.2 system-ui,sans-serif;color:#8a9b8c;text-align:right;min-width:29px}
+.pressure-plot-content{position:relative;flex:1;min-width:0;height:100%;background:linear-gradient(180deg,#fff5f1 0%,#fffdf5 50%,#f2f8f0 100%);border:1px solid #e5ede3;border-radius:9px 9px 3px 3px;overflow:hidden}
+.pressure-guide{height:1px;background:#d5e2d2;position:absolute;left:0;right:0;pointer-events:none}
+.pressure-guide-top{top:0}.pressure-guide-half{top:50%;border-top:1px dashed #d5e2d2;background:transparent}.pressure-guide-bottom{bottom:0}
+.pressure-columns{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:2px;position:absolute;inset:0;align-items:stretch}
+.pressure-column{min-width:0;padding:0;border:0;border-radius:0;background:transparent;display:flex;align-items:end;cursor:pointer;position:relative;z-index:1}
+.pressure-column:nth-child(12n){margin-right:2px}
+.pressure-column:hover{background:#314e351a;z-index:4}
+.pressure-column:focus-visible{outline:2px solid #133a2d;outline-offset:-2px;z-index:5}
+.pressure-column.is-selected{box-shadow:inset 0 0 0 2px #2d674d;background:#315c3d13;z-index:3}
+.pressure-bar-track{height:100%;width:100%;display:flex;align-items:end;pointer-events:none}
+.pressure-bar{display:block;width:100%;background:linear-gradient(0deg,#589f67,#a4d4aa);transition:height .22s ease-out;border-radius:3px 3px 0 0;min-height:0}
+.pressure-bar.pressure-elevated{background:linear-gradient(0deg,#b78e3c,#e4ca72)}
+.pressure-bar.pressure-high{background:linear-gradient(0deg,#b33c2f,#f3795a)}
+.pressure-plot-foot{margin-top:9px;font-size:10px;color:#748275;line-height:1.5}
+.pressure-key-cell{font-size:11px;color:#4d6557;vertical-align:top!important;padding-left:12px!important}
+.pressure-key-cell>strong{display:block;margin:13px 0 9px;font:600 15px/1.4 system-ui,sans-serif;color:#254638}
+.pressure-red-count{font-size:29px;font-weight:750;line-height:1.2;color:#b54131}
+.pressure-red-count small,.pressure-key-cell>small{font-size:10px;display:block;font-weight:400;line-height:1.6;color:#6f7f73}
+.pressure-disabled{grid-column:1/-1;display:grid;place-items:center;text-align:center;padding:20px;font-size:12px;color:#617465;line-height:1.6}
+.pressure-metric-control{display:flex;align-items:center;gap:7px;font-size:11px;color:#385243;white-space:nowrap}
+.pressure-metric-control select{max-width:148px;border:1px solid #dce5d7;border-radius:6px;background:#fff;padding:7px;color:#264b35}
+.pressure-views{display:flex;gap:3px;background:#f0f3ec;border:1px solid #e0e7db;padding:3px;border-radius:8px}
+.pressure-views button{padding:9px 12px;background:transparent;border:0;border-radius:6px;color:#55715e;font:600 11px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pressure-views button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #15372413;color:#164734}
+.pressure-views button:focus-visible{outline:2px solid #295b43}
+.pressure-focus{padding:25px;background:#fcfdfa;border-top:1px solid #e3eae0}
+.pressure-focus-nav{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:25px}
+.pressure-focus-nav h3{font:500 30px/1.2 Georgia,serif;color:#1d4c36;margin:8px 0 0}
+.pressure-period-picker{display:flex;gap:6px;align-items:center}
+.pressure-period-picker button,.pressure-period-picker select,.pressure-focus-controls select,.pressure-focus-controls input{border:1px solid #d5e1d2;border-radius:7px;background:#fff;color:#214735;font-size:12px;padding:10px}
+.pressure-period-picker button{cursor:pointer;font-size:16px}.pressure-period-picker button:disabled{opacity:.4;cursor:default}
+.pressure-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.pressure-stat-card{padding:18px 14px;border:1px solid #dfebdc;border-radius:11px;background:#fff;min-width:0;box-shadow:0 4px 18px #173e2910}
+.pressure-stat-card span{display:block;font:700 10px system-ui,sans-serif;color:#627b69;letter-spacing:.3px}
+.pressure-stat-card strong{display:block;margin:12px 0 4px;font:700 26px system-ui,sans-serif;color:#1c5339}
+.pressure-stat-card small{display:block;font-size:10px;color:#718476}
+.pressure-focus-controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:18px 0}
+.pressure-focus-controls>div{flex:1;min-width:200px}
+.pressure-focus-controls h3{margin:0 0 4px;font-size:16px;color:#225039}
+.pressure-focus-controls p{margin:0;font-size:11px;color:#6a7d70}
+.pressure-focus-controls label{display:flex;flex-direction:column;gap:6px;font-size:10px;color:#526c5d;font-weight:700}
+.pressure-table-wrap{overflow-x:auto;border:1px solid #e1e9df;border-radius:11px;background:#fff}
+.pressure-people-table{width:100%;min-width:670px;border-collapse:collapse;text-align:left}
+.pressure-people-table th,.pressure-people-table td{padding:15px 12px;border-bottom:1px solid #edf1e9;font-size:12px;color:#395645;vertical-align:middle}
+.pressure-people-table thead th{font-weight:750;font-size:10px;letter-spacing:.4px;color:#65806b;background:#f4f8f1}
+.pressure-people-table tbody th{font-weight:600}
+.pressure-people-table tbody th small{display:block;font-size:10px;color:#849489;font-weight:400;margin-top:5px}
+.pressure-people-table tr:last-child td,.pressure-people-table tr:last-child th{border-bottom:0}
+.pressure-person-link,.pressure-action{border:0;background:none;color:#1a6544;font-weight:700;cursor:pointer;padding:0;text-align:left}
+.pressure-person-link:hover,.pressure-action:hover{text-decoration:underline}
+.pressure-pill{border-radius:100px;font-size:10px;font-weight:800;padding:5px 9px;white-space:nowrap}
+.pressure-pill-red{color:#a3372b;background:#fce9e4}
+.pressure-pill-yellow{color:#7a6419;background:#fff5c6}
+.pressure-pill-green{color:#236a3e;background:#e4f4e4}
+.pressure-values{display:block;margin-top:5px;color:#738177;font-size:10px}
+.pressure-trigger{max-width:370px;overflow-wrap:anywhere;line-height:1.6}
+.pressure-number{font-weight:800;font-variant-numeric:tabular-nums}
+.pressure-empty{padding:32px;text-align:center;font-size:12px;color:#718673}
+.pressure-audit{border:1px solid #dfe8d9;border-radius:8px;padding:11px 15px;background:#fff;font-size:12px;color:#3f5e48;margin-bottom:15px}
+.pressure-audit summary{font-weight:700;cursor:pointer}.pressure-audit p{line-height:1.7;margin:9px 0 0}
+.pressure-selected-month{outline:1px solid #2e7153;outline-offset:-1px}
+@media(max-width:1080px){.pressure-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.pressure-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pressure-focus-nav{flex-wrap:wrap}.pressure-focus-nav h3{font-size:24px}.pressure-copy h3{font-size:20px}.pressure-plot{height:175px;min-height:175px}.pressure-focus{padding:15px}}
+@media(prefers-reduced-motion:reduce){.pressure-bar{transition:none}}
