@@ -37,6 +37,8 @@ export function personMonthlyPressure({annual,month,birthMonth,monthIndex,person
   return {
     personId,name,location,year:annual.calendarYear,month:monthIndex+1,
     tone:indicator.tone,score:pressure.score,pressure,
+    flags:{red:indicator.redReasons.length>0,yellow:indicator.yellowReasons.length>0},
+    redReasons:indicator.redReasons,yellowReasons:indicator.yellowReasons,
     reasons:indicator.reasons,monthlyAlerts,annualAlerts,
     annualBands:{top:indicator.topBar,bottom:indicator.bottomBar},
     monthlyValues:{PM:month.pm.trail.join('/'),PME:month.pme.trail.join('/'),MCOM:month.mcom.trail.join('/')}
