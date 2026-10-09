@@ -38,7 +38,7 @@ test('company report uses the same month-by-month index and exports accessible c
   assert.equal((html.match(/class="company-report-trend-month/g)||[]).length,3);
   assert.ok(html.includes('data-chart-action="print-company-report"'));
   assert.ok(html.includes('4 of 5 people evaluated')||html.includes('4 of 5'));
-  assert.ok(html.includes('3 of 4'));
+  assert.ok(html.includes('75.0% of evaluated group'));
   assert.ok(!html.includes('employee will be stressed'));
 });
 
