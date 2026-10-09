@@ -41,7 +41,7 @@ export function buildCompanyReport({groupName,periods,series,personMonths,select
   const previous=selectedIndex?record(selectedIndex-1):null;
   const months=periods.slice(selectedIndex,selectedIndex+windowSize).map((_,offset)=>record(selectedIndex+offset));
   const highest=months.filter(m=>m.pressure!==null).reduce((best,m)=>!best||m.pressure>best.pressure?m:best,null);
-  const delta=selected.pressure!==null&&previous?.pressure!==null?selected.pressure-previous.pressure:null;
+  const delta=selected.pressure!==null&&previous?.pressure!=null?selected.pressure-previous.pressure:null;
   return {groupName:String(groupName||'Selected team'),selected,previous,months,highest,delta,generatedAt:new Date(generatedAt)};
 }
 
