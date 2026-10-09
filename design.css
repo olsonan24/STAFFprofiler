@@ -35,3 +35,12 @@
 .month-cell:not([data-chart-action]){cursor:default}
 
 .timeline-person-label{min-width:0;white-space:normal;text-align:left;overflow-wrap:anywhere}.timeline-person .person-location{display:block;font-size:10px;font-weight:400;color:#62766c;margin-top:3px}
+
+/* Keep the timeline ruler aligned within the same horizontal and vertical scroller. */
+.chart-scroll{max-height:70vh;max-height:70dvh;position:relative;padding-top:0;scroll-padding-top:58px}
+.timeline-table .year-header td,.timeline-table .month-header td{position:sticky;background:#fff;padding:0;z-index:6}
+.timeline-table .year-header td{top:0;height:32px}
+.timeline-table .month-header td{top:32px;height:26px;box-shadow:0 1px 0 #dde6d3}
+.timeline-table .year-grid,.timeline-table .day-range{height:32px;box-sizing:border-box;padding:0;align-items:center}
+.timeline-table .day-range{display:grid;place-items:center}
+.timeline-table .month-labels{height:26px;box-sizing:border-box;padding:0;align-items:center}
