@@ -51,5 +51,6 @@ export function patternIndicator(annual,month,birthMonth,monthIndex){
     if(a?.root>0&&a.root===b?.root)yellow.push(`${left} ${compoundText(a)} mirrors ${right} ${compoundText(b)} (digit ${a.root})`);
   }
   return {tone:red.length?'red':yellow.length?'yellow':'green',leaf:monthIndex+1>=birthMonth,...annualBars(annual),
+    redReasons:red,yellowReasons:yellow,
     reasons:red.length?red:yellow.length?yellow:['No red or yellow chart rule applies.']};
 }
