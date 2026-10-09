@@ -42,6 +42,9 @@ test('overview includes computed pressure chart aligned inside the existing 60-m
 test('month selection, graph metrics, and year navigation remain connected to the overview',()=>{
   const {host,action,change}=setup();
   action('select-pressure-month',{pressureIndex:'10'});
+  assert.match(host.innerHTML,/class="pressure-focus"/,'clicking a graph bar opens the month investigation');
+  assert.match(host.innerHTML,/data-chart-pressure-period/);
+  action('pressure-overview');
   assert.match(host.innerHTML,/data-pressure-index="10" aria-label=/);
   assert.match(host.innerHTML,/data-pressure-index="10"[^>]*aria-pressed="true"/);
   change('data-chart-pressure-metric','redCount');
