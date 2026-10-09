@@ -118,3 +118,104 @@
 .flagged-month-actions{display:flex;gap:10px;flex-wrap:wrap;padding:22px 5px 10px}
 .flagged-month-disclaimer{color:#64766a;font-size:11px;line-height:1.7;margin:12px 5px 4px}
 @media(max-width:740px){.flagged-month-cover{padding:18px}.flagged-month-cover h3{font-size:25px}.flagged-month-channels{grid-template-columns:1fr}.flagged-month-section{padding:19px 2px}}
+
+/* Print-ready, leadership-facing group report. All chart values are real model aggregates. */
+.company-report-launch{white-space:nowrap;font-size:11px!important}
+.company-report{max-width:1000px;margin:0 auto;color:#244638;font-family:inherit}
+.company-report-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.company-report-tools>span{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#618069}
+.company-report-cover{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1px solid #d7e5d6;background:linear-gradient(125deg,#eaf2e7,#fff);padding:30px 32px;border-radius:12px}
+.company-report-kicker{display:block;font-size:10px;font-weight:750;letter-spacing:1.6px;color:#568267}
+.company-report-cover h2{font:600 34px/1.14 Georgia,serif!important;color:#1a4330;margin:12px 0!important;padding:0!important}
+.company-report-group{font-size:17px!important;font-weight:700;color:#294a38!important}
+.company-report-cover p{font-size:12px!important;margin:7px 0;color:#647767}
+.company-report-status{min-width:195px;background:#fff;padding:20px 18px;border-radius:10px;border:1px solid #dce6db;text-align:center}
+.company-report-status span,.company-report-status small{display:block;font-size:10px;letter-spacing:.4px;color:#63806a}
+.company-report-status strong{display:block;font:750 39px system-ui,sans-serif;letter-spacing:-1px;color:#326f48;margin:5px 0}
+.company-report-section{padding:27px 0 24px;border-bottom:1px solid #e1e9dd}
+.company-report-section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:17px}
+.company-report-section-title span{display:block;font-size:9px;letter-spacing:1.35px;font-weight:800;color:#6b856c}
+.company-report-section-title h3{font:600 22px Georgia,serif;letter-spacing:-.3px;margin:7px 0 0;color:#264a34}
+.company-report-section-title>p{font-size:11px!important;max-width:260px;text-align:right;margin:0;color:#728474}
+.company-report-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.company-report-metric{border:1px solid #dfe9de;background:#fafcf8;border-radius:10px;padding:18px 14px;min-width:0}
+.company-report-metric>span{display:block;font-size:11px;font-weight:750;color:#5e7864}
+.company-report-metric strong{display:block;font:750 30px system-ui,sans-serif;color:#2a6546;margin:7px 0}
+.company-report-metric small{display:block;font-size:10px;line-height:1.5;color:#657d6c}
+.company-report-findings{background:#f6f9f4;border-left:3px solid #8eaa8d;padding:15px 15px 15px 30px;margin:20px 0 0;border-radius:0 8px 8px 0;color:#3b5d44;font-size:12px;line-height:1.75}
+.company-report-findings li{padding:3px 0}
+.company-report-distribution{display:flex;height:32px;background:#eff3ed;border-radius:7px;overflow:hidden;width:100%;margin-bottom:13px}
+.company-report-distribution span{height:100%;display:block}
+.company-report-dist-red{background:#df6a52}
+.company-report-dist-yellow{background:#e1bd64}
+.company-report-dist-both{background:repeating-linear-gradient(45deg,#b14c38 0 7px,#e1b15b 7px 14px)}
+.company-report-dist-neutral{background:#9cbaa0}
+.company-report-dist-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.company-report-dist-item{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:4px 6px;padding:9px 7px;border:1px solid #e7ece4;border-radius:7px;font-size:11px;color:#4b6552}
+.company-report-dist-item strong{font-size:15px;color:#2f5039;font-variant-numeric:tabular-nums}
+.company-report-dist-item small{grid-column:2/4;font-size:10px;color:#738573}
+.company-report-swatch{width:11px;height:11px;border-radius:2px}
+.company-report-note{font-size:11px!important;color:#6c806f!important;line-height:1.7!important;margin:7px 0 15px!important}
+.company-report-chart{display:grid;grid-template-columns:37px minmax(0,1fr);gap:10px;margin:22px 0 2px}
+.company-report-chart-axis{height:218px;box-sizing:border-box;padding:27px 0 28px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;color:#879b88;font:10px system-ui,sans-serif}
+.company-report-chart-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;min-height:218px}
+.company-report-trend-month{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:center}
+.company-report-trend-value{height:27px;font-size:10px;font-weight:750;color:#546e55}
+.company-report-trend-track{height:163px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#f8f4ee,#eef6eb);border-bottom:1px solid #9eb8a0}
+.company-report-trend-track>span{display:block;width:100%;background:linear-gradient(180deg,#ed9070,#ba5544);border-radius:4px 4px 0 0;min-height:0}
+.company-report-trend-month.is-current .company-report-trend-track{outline:2px solid #3d6b4c;outline-offset:1px}
+.company-report-trend-month>small{display:flex;justify-content:center;gap:3px;font-size:9px;color:#748b76;padding-top:6px;white-space:nowrap}
+.company-report-trend-month>small span{opacity:.6}
+.company-report-table-scroll{overflow-x:auto;border:1px solid #dfe8db;border-radius:8px}
+.company-report-table{width:100%;border-collapse:collapse;min-width:600px;font-size:11px;text-align:left}
+.company-report-table th,.company-report-table td{padding:9px 11px;border-bottom:1px solid #eaf0e7;font-variant-numeric:tabular-nums}
+.company-report-table th{color:#2a5340;font-weight:700}
+.company-report-table td{color:#496655}
+.company-report-table thead{background:#eef5e9}
+.company-report-table tr:last-child td,.company-report-table tr:last-child th{border-bottom:0}
+.company-report-explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.company-report-explain>div{border:1px solid #e1e8df;border-radius:9px;padding:15px 15px 18px;background:#fbfcfa}
+.company-report-explain h4,.company-report-action h4{font:700 13px system-ui,sans-serif;color:#2e5b3e;margin:0 0 9px}
+.company-report-explain p,.company-report-action p{font-size:11px!important;line-height:1.7!important;color:#5c705f;margin:0}
+.company-report-action{background:#f3f7f0;border-radius:10px;padding:19px;margin-top:17px}
+.company-report-footer{font-size:10px;line-height:1.75;color:#697a6b;padding:18px 0 0}
+.company-report-footer strong{letter-spacing:1px;color:#3a5945}
+.company-report-footer p{font-size:10px!important}
+.company-report-footer span{font-size:9px;font-weight:650}
+@media(max-width:740px){
+ .company-report-cover{grid-template-columns:1fr;padding:19px}
+ .company-report-cover h2{font-size:26px!important}
+ .company-report-status{text-align:left;min-width:0}
+ .company-report-metrics,.company-report-dist-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .company-report-explain{grid-template-columns:1fr}
+ .company-report-section-title{align-items:start;flex-direction:column;gap:6px}
+ .company-report-section-title>p{text-align:left}
+ .company-report-chart-bars{gap:3px}
+ .company-report-trend-month>small{font-size:8px;flex-direction:column}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body:has(.company-report){overflow:visible!important;background:#fff!important}
+ body:has(.company-report) #workspace-shell,
+ body:has(.company-report) #root,
+ body:has(.company-report) #notice,
+ body:has(.company-report) .modal-backdrop-local,
+ body:has(.company-report) .dialog-close,
+ body:has(.company-report) #chart-dialog-title,
+ body:has(.company-report) .company-report-tools{display:none!important}
+ body:has(.company-report) #dialogs,
+ body:has(.company-report) #dialogs .dialog-content,
+ body:has(.company-report) #dialogs .dialog-body{
+   display:block!important;position:static!important;inset:auto!important;transform:none!important;overflow:visible!important;
+   width:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;
+   padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:#fff!important
+ }
+ .company-report{max-width:none!important;margin:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .company-report-cover,.company-report-metric,.company-report-chart,.company-report-dist-legend,.company-report-explain,.company-report-action{break-inside:avoid}
+ .company-report-section{break-inside:auto}
+ .company-report-chart{margin:12px 0}
+ .company-report-table thead{display:table-header-group}
+ .company-report-table tr{break-inside:avoid}
+ .company-report-section-title{break-after:avoid}
+ .company-report-footer{break-inside:avoid}
+}
