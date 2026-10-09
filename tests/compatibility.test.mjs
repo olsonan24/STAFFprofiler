@@ -91,7 +91,7 @@ test('summary graph uses overall weighted results and numeric details contain no
  for(const rows of [before,after]){const graph=overallGraph(rows,'Reference',v=>v);for(const row of rows)assert.ok(graph.includes(`height:${row.comparison.forward.overall}%`));assert.equal((graph.match(/overall-person-column/g)||[]).length,2);}
  const c=before[0].comparison,details=compatibilityDetails(c,'Alex','Sarah',v=>v);
  assert.doesNotMatch(details,/description|personality|relationship|appreciates|not been supplied/i);
- assert.match(details,/Overall forward/);
+ assert.match(details,/Overall · For Alex/);
 });
 
 test('weighted name coefficients and exact directional fixture preserve raw and overall scores',()=>{
@@ -120,6 +120,6 @@ test('weighted bars retain precise fill widths and display exactly one decimal p
  assert.ok(html.includes('width:88.75%'));assert.ok(html.includes('88.8%'));assert.ok(html.includes('95.0%'));
  assert.equal(percent(88.75),'88.8%');assert.equal(percent(80),'80.0%');assert.equal(c.whole,88.75);
  assert.equal(percent(77.04999999999998),'77.1%');
- assert.match(details,/Weighted, name-centered compatibility scores/);assert.match(details,/Direct Whole-to-Whole: 95.0%/);
+ assert.match(details,/Weighted, name-centered compatibility scores/);assert.match(details,/Direct Whole-to-Whole · For Reference: 95.0%/);
  assert.match(details,/Whole Name weighted terms/);assert.match(details,/Called Name weighted terms/);
 });
