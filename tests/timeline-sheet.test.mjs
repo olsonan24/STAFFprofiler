@@ -33,7 +33,7 @@ test('sheet restores identity, 30-year, 36-month and 80-year sections in source 
   assert.deepEqual(calc.monthly.map(year=>year.months.length),[12,12,12]);
   for(const variant of ['focus','lifetime'])assert.ok(rowData(section(html,variant)).every(row=>row.length===(variant==='focus'?30:80)));
   const monthRows=rowData(html.match(/<section class="print-month-section"[\s\S]*?<\/section>/)[0]);
-  assert.deepEqual(monthRows.map(row=>[row.label,row.tone,row.length]),[['ESS','red',36],['PME','blue',36],['MCOM','cyan',36],['PM','blue',36],['CM','green',36],['PY','red',36]]);
+  assert.deepEqual(monthRows.map(row=>[row.label,row.tone,row.length]),[['PYE','red',36],['PME','blue',36],['MCOM','cyan',36],['PM','blue',36],['CM','green',36],['PY','red',36]]);
 });
 
 test('annual rows preserve source letter sequences, core digits, colors and full compound tooltips',()=>{
@@ -41,12 +41,12 @@ test('annual rows preserve source letter sequences, core digits, colors and full
   for(const [variant,data] of [['focus',calc.yearly],['lifetime',calc.extended]]){
     const rows=rowData(section(html,variant)),letters=rows.filter(row=>row.tone==='red'&&!row.label).filter(row=>row.values!==':'.repeat(data.length)&&!row.values.includes('*'));
     assert.deepEqual(letters.map(row=>row.values),calc.report.getYearSet(data.start,data.length).names);
-    for(const [label,key,tone] of [['ESS','ess','blue'],['COM','com','cyan'],['PY','py','blue'],['CY','cy','green']]){
+    for(const [label,key,tone] of [['PYE','ess','blue'],['COM','com','cyan'],['PY','py','blue'],['CY','cy','green']]){
       const row=rows.find(row=>row.label===label);
       assert.equal(row.tone,tone);assert.equal(row.values,data.states.map(state=>state[key].root).join(''));
     }
   }
-  assert.ok(html.includes(`ESS: ${formatCompound(calc.focus.ess)}`));
+  assert.ok(html.includes(`PYE: ${formatCompound(calc.focus.ess)}`));
   const previous=buildPersonChart(person,2026);
   for(const key of ['ess','py','com','cy'])assert.deepEqual(calc.focus[key],previous.focus[key]);
 });
@@ -54,7 +54,7 @@ test('annual rows preserve source letter sequences, core digits, colors and full
 test('monthly rows use each actual annual state, retain all arithmetic, and mark the selected month',()=>{
   const calc=buildTimelineChart(person,2026),html=renderTimelineSheet(calc,{selectedMonth:7});
   const rows=rowData(html.match(/<section class="print-month-section"[\s\S]*?<\/section>/)[0]);
-  for(const [label,key] of [['ESS','ess'],['PME','pme'],['MCOM','mcom'],['PM','pm'],['PY','py']])assert.equal(rows.find(row=>row.label===label).values,calc.monthly.flatMap(year=>year.months.map(month=>month[key].root)).join(''));
+  for(const [label,key] of [['PYE','ess'],['PME','pme'],['MCOM','mcom'],['PM','pm'],['PY','py']])assert.equal(rows.find(row=>row.label===label).values,calc.monthly.flatMap(year=>year.months.map(month=>month[key].root)).join(''));
   assert.equal(rows.find(row=>row.label==='CM').values,'JFMAMJJASOND'.repeat(3));
   assert.match(html,/data-year="2026" data-month="7" aria-pressed="true"/);
   assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
@@ -73,7 +73,7 @@ test('birth-year and last selectable year keep complete sequences with no invent
   assert.equal(calc.yearly.names[0][0],' ','source name cycles begin with a birth placeholder');
   assert.equal(calc.monthly[0].months.length,0);
   const rows=rowData(html.match(/<section class="print-month-section"[\s\S]*?<\/section>/)[0]);
-  assert.equal(rows.find(row=>row.label==='ESS').values.slice(0,12),'.'.repeat(12));
+  assert.equal(rows.find(row=>row.label==='PYE').values.slice(0,12),'.'.repeat(12));
   assert.match(html,/Before birth/);
   assert.throws(()=>buildTimelineChart(person,1969));assert.throws(()=>buildTimelineChart(person,2225));
 });

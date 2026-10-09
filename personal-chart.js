@@ -15,7 +15,7 @@ export function createPersonalCharts({personFor,dialog,esc}) {
   function details(calc){
     const annual=calc.focus,month=calc.monthly[1].months[selectedMonth-1];
     const values=rows=>rows.map(([label,value])=>`<dt>${label}</dt><dd>${esc(formatCompound(value))}</dd>`).join('');
-    return `<details><summary>Chart values · ${focusYear} / ${months[selectedMonth-1]}</summary><dl>${values([['ESS / PYE',annual.ess],['COM',annual.com],['PY',annual.py],['CY',annual.cy],['PME',month.pme],['MCOM',month.mcom],['PM',month.pm]])}</dl><p>Chart rows show the source’s reduced digits. Hover a digit to see its value. ESS is labelled PYE in job results. Letter rows retain the LFS student chart’s name cycles; annual and monthly values retain the LFS engine’s calendar convention.</p></details>`;
+    return `<details><summary>Chart values · ${focusYear} / ${months[selectedMonth-1]}</summary><dl>${values([['PYE',annual.ess],['COM',annual.com],['PY',annual.py],['CY',annual.cy],['PME',month.pme],['MCOM',month.mcom],['PM',month.pm]])}</dl><p>Chart rows show the source’s reduced digits. Hover a digit to see its value. PYE is the annual essence. CM means calendar month; MCOM is the monthly combiner. Letter rows retain the LFS student chart’s name cycles; annual and monthly values retain the LFS engine’s calendar convention.</p></details>`;
   }
   function fit(){
     const viewport=document.querySelector('#personal-chart-viewport'),paper=viewport?.querySelector('.timeline-report-sheet');if(!paper)return;

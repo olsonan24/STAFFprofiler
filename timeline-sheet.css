@@ -49,3 +49,4 @@
 .personal-chart .personal-details dd small{display:block;margin-top:3px;font-size:10px;color:var(--muted)}
 .personal-chart .personal-provenance{margin:8px 0 0;font-size:9px!important}
 @media(max-width:680px){#dialogs .dialog-body:has(.personal-chart){padding:20px 14px}.chart-time-controls{gap:10px!important}.chart-time-heading{width:100%}.chart-time-controls .year-controls{margin-left:0}.sheet-view-controls{gap:8px 14px;padding:8px}.sheet-view-controls .sheet-age-control{width:100%;flex:auto}.timeline-sheet-viewport{padding:6px;max-height:calc(94vh - 250px)}.personal-chart .personal-profile{gap:7px}.personal-chart .personal-profile>div{width:100%}.personal-chart .personal-details dl{grid-template-columns:1fr}}
+.timeline-report-sheet .timeline-compound-alert{position:relative}.timeline-report-sheet .timeline-compound-alert:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#ee6c57}

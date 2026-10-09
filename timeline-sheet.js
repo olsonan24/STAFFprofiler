@@ -1,16 +1,18 @@
 // Static adaptation of the pinned LFS StudentTimeline, Timeline and ReportIdentity.
 // Exact reference sources and hashes: vendor/lfs/presentation-manifest.json.
 import {formatCompound} from './assets/chart-engine.js';
+import {compoundAlert} from './pattern-indicators.js';
 
 export const TIMELINE_COLORS={black:'#07111c',red:'#d60000',blue:'#153dd1',cyan:'#008ea1',green:'#078a24'};
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const annualRows=[['ESS','ess','blue'],['COM','com','cyan'],['PY','py','blue'],['CY','cy','green']];
-const monthlyRows=[['ESS','ess','red'],['PME','pme','blue'],['MCOM','mcom','cyan'],['PM','pm','blue']];
-const compoundTitle=(label,value,date)=>`${date} · ${label}: ${formatCompound(value)}`;
+const annualRows=[['PYE','ess','blue'],['COM','com','cyan'],['PY','py','blue'],['CY','cy','green']];
+const monthlyRows=[['PYE','ess','red'],['PME','pme','blue'],['MCOM','mcom','cyan'],['PM','pm','blue']];
+const compoundTitle=(label,value,date)=>`${date} · ${label}: ${formatCompound(value)}${label!=='CY'&&compoundAlert(value).active?' · Alert '+compoundAlert(value).markers.join(', '):''}`;
+const alertAttrs=(source,value)=>compoundAlert(value).active?` class="timeline-compound-alert" data-alert-source="${source}" data-alert-markers="${compoundAlert(value).markers.join(',')}"`:'';
 
-function row(values,tone,label='',titles=[],actions=[]) {
-  return `<div class="print-data-row" data-row="${label}"><div class="print-character-row print-tone-${tone}" style="--print-columns:${values.length}">${values.map((value,i)=>actions[i]?`<button class="timeline-cell-action" ${actions[i]} title="${esc(titles[i])}" aria-label="${esc(titles[i])}">${esc(value)||'&nbsp;'}</button>`:`<span${titles[i]?` title="${esc(titles[i])}"`:''}>${esc(value)||'&nbsp;'}</span>`).join('')}</div><span class="print-row-label print-tone-${tone}">${label}</span></div>`;
+function row(values,tone,label='',titles=[],actions=[],compounds=[]) {
+  return `<div class="print-data-row" data-row="${label}"><div class="print-character-row print-tone-${tone}" style="--print-columns:${values.length}">${values.map((value,i)=>actions[i]?`<button class="timeline-cell-action" ${actions[i]} title="${esc(titles[i])}" aria-label="${esc(titles[i])}">${esc(value)||'&nbsp;'}</button>`:`<span${compounds[i]?alertAttrs(label,compounds[i]):''}${titles[i]?` title="${esc(titles[i])}"`:''}>${esc(value)||'&nbsp;'}</span>`).join('')}</div><span class="print-row-label print-tone-${tone}">${label}</span></div>`;
 }
 
 function yearSection(section,calc,variant,personId) {
@@ -24,7 +26,7 @@ function yearSection(section,calc,variant,personId) {
     ${row(ages.map(age=>age%10),'black','',ageTitles,actions)}
     ${names.map((value,i)=>row([...value],'red','',ages.map(age=>`${calc.report.names[i]} · source letter cycle at age ${age}`))).join('')}
     ${row(Array(length).fill(':'),'red')}${row(Array(length).fill(':'),'red')}
-    ${annualRows.map(([label,key,tone])=>row(states.map(state=>state[key].root),tone,label,states.map(state=>compoundTitle(label,state[key],state.calendarYear)))).join('')}
+    ${annualRows.map(([label,key,tone])=>row(states.map(state=>state[key].root),tone,label,states.map(state=>compoundTitle(label,state[key],state.calendarYear)),[],key==='cy'?[]:states.map(state=>state[key]))).join('')}
   </section>`;
 }
 
@@ -36,9 +38,9 @@ function monthSection(calc,selectedMonth) {
   const actions=cells.map(cell=>cell.year>=calc.identity.year&&cell.year<=calc.identity.year+254?`data-chart-action="sheet-month" data-year="${cell.year}" data-month="${cell.month}" aria-pressed="${cell.year===calc.focus.calendarYear&&cell.month===selectedMonth}"`:null);
   return `<section class="print-month-section" aria-label="Three-year monthly cycles centered on ${calc.focus.calendarYear}">
     <div class="print-month-ages">${calc.monthly.map(year=>`<span>${year.age<0?'Before birth':'Age '+year.age}</span>`).join('')}</div>
-    ${monthlyRows.map(([label,key,tone])=>row(values(key),tone,label,titles(label,key))).join('')}
+    ${monthlyRows.map(([label,key,tone])=>row(values(key),tone,label,titles(label,key),[],cells.map(cell=>cell.state?.[key]))).join('')}
     ${row(cells.map(cell=>MONTHS[cell.month-1][0]),'green','CM',monthTitles,actions)}
-    ${row(values('py'),'red','PY',titles('PY','py'))}
+    ${row(values('py'),'red','PY',titles('PY','py'),[],cells.map(cell=>cell.state?.py))}
     <div class="print-month-years">${calc.monthly.map(year=>`<span>${year.year}</span>`).join('')}</div>
   </section>`;
 }
