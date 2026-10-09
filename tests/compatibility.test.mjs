@@ -68,7 +68,7 @@ test('workspace shuffles repeatedly, saves reference and sort, and preserves per
   const create=()=>createChartWorkspace({db,root,modal:html=>dialog=html,closeDialog:()=>{},go:()=>{},notify:()=>{},visible:()=>people,esc:v=>String(v??'').replaceAll('"','&quot;'),persist:()=>{saves++;return true;}});
   const charts=create(),job={id:'test',mode:'shuffle',StaffID:'a',Job:'Test','job-selection-ids':people.map(p=>p.id)};
   charts.render(job);assert.equal((host.innerHTML.match(/class="month-cell /g)||[]).length,120);assert.match(host.innerHTML,/compatibility-whole/);assert.doesNotMatch(host.innerHTML,/Sample matching aggregate/);
-  charts.handleChange({target:{matches:()=>true,value:'called'}});assert.equal(job.CompatibilitySort,'called');
+  charts.handleChange({target:{matches:selector=>selector==='[data-chart-sort]',value:'called'}});assert.equal(job.CompatibilitySort,'called');
   for(const id of ['b','c','a']){charts.handleClick({preventDefault:()=>{},target:{closest:()=>({dataset:{chartAction:'reshuffle',person:id}})}});assert.equal(job.ReferencePersonID,id);assert.match(host.innerHTML,/<option value="called" selected>/);assert.equal((host.innerHTML.match(/class="month-cell /g)||[]).length,120);
     const expected=compareGroup(people.find(p=>p.id===id),people,'called');
     assert.deepEqual([...host.innerHTML.matchAll(/compatibility-whole" style="width:([^%]+)%/g)].map(m=>Number(m[1])),expected.map(row=>row.comparison.whole));

@@ -35,7 +35,7 @@ test('PYE top and PY bottom bars follow independent annual compounds; leaves fol
 function workspace(person){
   const host={innerHTML:'',className:''},root={querySelector:()=>host,querySelectorAll:()=>[],addEventListener:()=>{}};
   globalThis.addEventListener=()=>{};
-  const charts=createChartWorkspace({db:{activeClient:'test',staff:[person,{id:"reference",client:"test",CalledName:"Reference"}],applicants:[]},root,modal:()=>{},closeDialog:()=>{},go:()=>{},notify:()=>{},visible:()=>[person],esc:v=>String(v??'').replaceAll('"','&quot;')});
+  const charts=createChartWorkspace({canVerifyTimeline:()=>true,db:{account:{ShowTimelineCalculations:true},activeClient:'test',staff:[person,{id:"reference",client:"test",CalledName:"Reference"}],applicants:[]},root,modal:()=>{},closeDialog:()=>{},go:()=>{},notify:()=>{},visible:()=>[person],esc:v=>String(v??'').replaceAll('"','&quot;')});
   return {charts,host};
 }
 test('jobs without matching results still render actual chart indicators and no invented scores',()=>{

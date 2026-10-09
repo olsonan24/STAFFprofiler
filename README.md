@@ -10,6 +10,8 @@ Use Node.js 24. Run `npm ci`, then `npm start`. Open http://127.0.0.1:4186/.
 
 Records stay in this browser's local storage. This is a local demo login, without shared accounts or cloud persistence. Original login credentials and private source-site captures are not published.
 
+Timeline calculation popups and month-click details are off by default. The demo administrator can check **Show calculation details** on job results to verify PYE, PY and monthly values, and uncheck it to hide them again. The preference stays in this browser. Chart workspaces without the administrator capability cannot enable these details, even with a saved preference. The current demo login represents the administrator; real client account authentication and server-enforced roles are not implemented.
+
 ## Deploy on Vercel
 
 Import **olsonan26/STAFFprofiler**, branch **main**, root directory **.**, framework **Other**. The included configuration runs `npm ci`, `npm run build`, and publishes `dist`. No environment variables are required. The build compiles the preserved TypeScript chart arithmetic into a local browser module; routes such as `/clients` support refreshes.

@@ -88,7 +88,7 @@ dialogs.addEventListener('input',e=>chartUI.handleInput(e));
 dialogs.addEventListener('change',e=>chartUI.handleChange(e));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog();if((e.key==='Enter'||e.key===' ')&&e.target.matches('i[role=button],.p4-applicant-item')){e.preventDefault();e.target.click()}if(e.key==='Tab'&&dialogs.children.length){const f=[...dialogs.querySelectorAll('button,input,select,textarea,[tabindex="0"],a[href],summary')];const first=f[0],last=f.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
 addEventListener('popstate',()=>{draft={};userTab='user-new';closeDialog();render()});
-const chartUI=createChartWorkspace({db,root,modal,closeDialog,go,notify,visible,esc,persist});
+const chartUI=createChartWorkspace({db,root,modal,closeDialog,go,notify,visible,esc,persist,canVerifyTimeline:()=>sessionStorage.getItem('staffprofiler.demoSession')==='true'});
 const tutorial=createTutorial({db,go,persist,closeDialog});
 const workspace=createWorkspace({db,root,visible,client,go,persist,esc,modal,confirmDelete,
  copyJob:id=>{const source=visible('jobs').find(r=>r.id===id);if(!source)return;const copy=structuredClone(source);copy.id=crypto.randomUUID();copy.Job+=' (copy)';db.jobs.push(copy);persist();render();notify('Job copied locally.');},
