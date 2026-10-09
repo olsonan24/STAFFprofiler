@@ -7,12 +7,12 @@
 .pressure-copy p{font-size:11px;color:#697969;line-height:1.5;max-width:210px;margin:0 0 15px}
 .pressure-copy strong{display:block;font:700 28px/1.2 system-ui,sans-serif;color:#225c42}
 .pressure-copy small{font-size:10px;display:block;color:#617865;line-height:1.6}
-.pressure-plot-cell{padding-left:3px!important;padding-right:3px!important}
+.company-pressure-row>.pressure-plot-cell{padding:20px 0!important;min-width:0}
 .pressure-plot-head{display:flex;justify-content:space-between;align-items:center;color:#45624f;font-weight:700;font-size:11px;margin:0 0 8px}
 .pressure-plot-head span:last-child{font-size:10px;color:#708575}
-.pressure-plot{display:flex;gap:8px;height:204px;min-height:204px}
-.pressure-axis{display:flex;flex-direction:column;justify-content:space-between;font:10px/1.2 system-ui,sans-serif;color:#8a9b8c;text-align:right;min-width:29px}
-.pressure-plot-content{position:relative;flex:1;min-width:0;height:100%;background:linear-gradient(180deg,#fff5f1 0%,#fffdf5 50%,#f2f8f0 100%);border:1px solid #e5ede3;border-radius:9px 9px 3px 3px;overflow:hidden}
+.pressure-plot{position:relative;display:block;width:100%;height:204px;min-height:204px}
+.pressure-axis{position:absolute;top:0;bottom:0;left:-35px;width:29px;display:flex;flex-direction:column;justify-content:space-between;font:10px/1.2 system-ui,sans-serif;color:#8a9b8c;text-align:right;pointer-events:none}
+.pressure-plot-content{position:relative;box-sizing:border-box;width:100%;min-width:0;height:100%;background:linear-gradient(180deg,#fff5f1 0%,#fffdf5 50%,#f2f8f0 100%);border:0;border-radius:0;overflow:hidden}
 .pressure-guide{height:1px;background:#d5e2d2;position:absolute;left:0;right:0;pointer-events:none}
 .pressure-guide-top{top:0}.pressure-guide-half{top:50%;border-top:1px dashed #d5e2d2;background:transparent}.pressure-guide-bottom{bottom:0}
 .pressure-columns{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:2px;position:absolute;inset:0;align-items:stretch}
