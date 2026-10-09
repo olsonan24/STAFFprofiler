@@ -70,3 +70,17 @@ test('People Under Pressure filters and month picker display individual model re
   action('pressure-overview');
   assert.match(host.innerHTML,/class="company-pressure-row"/);
 });
+
+test('pressure columns share each year-month key with the timeline month letters',()=>{
+  const {host,action}=setup();
+  function keys(){
+    const tags=host.innerHTML.match(/<(?:button|span)[^>]*data-month-key="[^"]+"[^>]*>/g)||[];
+    const bars=tags.filter(x=>x.includes('pressure-column')).map(x=>x.match(/data-month-key="([^"]+)"/)[1]);
+    const labels=tags.filter(x=>x.includes('<span')).map(x=>x.match(/data-month-key="([^"]+)"/)[1]);
+    assert.equal(bars.length,60);
+    assert.deepEqual(bars,labels);
+  }
+  keys();
+  action('pressure-later');
+  keys();
+});
