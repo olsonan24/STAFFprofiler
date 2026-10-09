@@ -102,7 +102,9 @@ test('flagged-person name opens report for selected month instead of opening the
   action('pressure-people');
   change('data-chart-pressure-filter','all');
   assert.ok(host.innerHTML.includes('data-chart-action="open-pressure-report"'));
-  action('open-pressure-report',{person:'staff-a'});
+  const selected=host.innerHTML.match(/data-chart-action="open-pressure-report" data-person="([^"]+)"/);
+  assert.ok(selected,'a rendered person must be selectable');
+  action('open-pressure-report',{person:selected[1]});
   assert.ok(dialogs.length>0,'the selected person must open a modal');
   const html=dialogs.at(-1);
   assert.ok(html.includes('flagged-month-report'),'a monthly written report must be shown');
