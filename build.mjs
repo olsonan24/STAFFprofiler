@@ -13,18 +13,16 @@ const files=[
 // Fail the build if a page or JS module refers to a local asset that is not
 // shipped in dist. A successful syntax check alone cannot catch 404 imports.
 const included=new Set(files);
-const dependencyList=new Map();
 for(const file of files){
   const source=(await fs.readFile(path.join(root,file))).toString('utf8');
   const refs=[];
-  if(file.endsWith('.js'))for(const match of source.matchAll(/\\b(?:import|export)\\s+(?:[^'"\\n]*?\\s+from\\s*)?['"]([^'"]+)['"]/g))refs.push(match[1]);
-  if(file==='index.html')for(const match of source.matchAll(/(?:src|href)="(\\/[^"]+)"/g))refs.push(match[1]);
+  if(file.endsWith('.js'))for(const match of source.matchAll(/\b(?:import|export)\s+(?:[^'"\n]*?\s+from\s*)?['"]([^'"]+)['"]/g))refs.push(match[1]);
+  if(file==='index.html')for(const match of source.matchAll(/(?:src|href)="(\/[^"]+)"/g))refs.push(match[1]);
   for(const ref of refs){
     if(!ref.startsWith('.')&&!ref.startsWith('/'))continue;
     const resolved=ref.startsWith('/')?ref.slice(1):path.posix.normalize(path.posix.join(path.posix.dirname(file),ref));
     if(!included.has(resolved))throw new Error(`Missing deployment asset: ${file} imports ${ref}, but ${resolved} is not in the build manifest.`);
   }
-  dependencyList.set(file,refs);
 }
 // Read and validate everything before replacing the generated output.
 const contents=await Promise.all(files.map(file=>fs.readFile(path.join(root,file))));
