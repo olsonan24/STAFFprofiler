@@ -8,7 +8,7 @@ function setup(){
     {id:'staff-b',client:'test',FullName:'Amelia Morgan',CalledName:'Amelia Morgan',CountryLocation:'New Zealand',txtBirthdate:'01-01-1970'}
   ];
   const db={activeClient:'test',staff:people,applicants:[],account:{ShowTimelineCalculations:true}};
-  const host={innerHTML:'',className:''},listeners={};
+  const host={innerHTML:'',className:''},listeners={},dialogs=[];
   const root={
     querySelector:selector=>selector==='[data-results-host]'?host:null,
     querySelectorAll:()=>[],
@@ -16,7 +16,7 @@ function setup(){
   };
   globalThis.addEventListener=()=>{};
   const chart=createChartWorkspace({
-    db,root,modal:()=>{},closeDialog:()=>{},go:()=>{},notify:()=>{},visible:()=>people,
+    db,root,modal:html=>dialogs.push(html),closeDialog:()=>{},go:()=>{},notify:()=>{},visible:()=>people,
     esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
     canVerifyTimeline:()=>true,persist:()=>true
   });
@@ -24,7 +24,7 @@ function setup(){
   chart.render(job);
   const action=(chartAction,other={})=>chart.handleClick({preventDefault(){},target:{closest:()=>({dataset:{chartAction,...other}})}});
   const change=(attr,value)=>chart.handleChange({target:{value,matches:s=>s==='['+attr+']'}});
-  return {host,chart,action,change};
+  return {host,chart,action,change,dialogs};
 }
 
 test('overview includes computed pressure chart aligned inside the existing 60-month timeline',()=>{
@@ -66,7 +66,7 @@ test('People Under Pressure filters and month picker display individual model re
   change('data-chart-pressure-filter','all');
   assert.match(host.innerHTML,/Oliver Lewis/);
   assert.match(host.innerHTML,/Amelia Morgan/);
-  assert.match(host.innerHTML,/data-chart-action="open-pressure-person"/);
+  assert.match(host.innerHTML,/data-chart-action="open-pressure-report"/);
   action('pressure-overview');
   assert.match(host.innerHTML,/class="company-pressure-row"/);
 });
@@ -95,4 +95,21 @@ test('individual monthly pressure display shows a percentage and exact formula b
   assert.ok(host.innerHTML.includes('Red = active PM/PME/MCOM warning sources'));
   assert.ok(!host.innerHTML.includes('100/100'));
   assert.ok(host.innerHTML.includes('pressure-person-track'), 'at least one modeled percent must be rendered');
+});
+
+test('flagged-person name opens report for selected month instead of opening the chart',()=>{
+  const {host,action,change,dialogs}=setup();
+  action('pressure-people');
+  change('data-chart-pressure-filter','all');
+  assert.ok(host.innerHTML.includes('data-chart-action="open-pressure-report"'));
+  action('open-pressure-report',{person:'staff-a'});
+  assert.ok(dialogs.length>0,'the selected person must open a modal');
+  const html=dialogs.at(-1);
+  assert.ok(html.includes('flagged-month-report'),'a monthly written report must be shown');
+  assert.ok(html.includes('Why this month was flagged'));
+  assert.ok(html.includes('What the percentage means'));
+  assert.ok(html.includes('Annual background from the existing report'));
+  assert.ok(!html.includes('personal-chart-viewport'),'the chart must not be the default view');
+  assert.ok(html.includes('data-chart-action="chart"'),'the chart remains optional');
+  assert.ok(html.includes('data-chart-action="report"'),'the full person report remains optional');
 });
