@@ -33,3 +33,5 @@
 .timeline-verification{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink,#193c32);white-space:nowrap}.timeline-verification input{accent-color:#193c32}.timeline-verification small{font-size:10px;opacity:.65}
 
 .month-cell:not([data-chart-action]){cursor:default}
+
+.timeline-person-label{min-width:0;white-space:normal;text-align:left;overflow-wrap:anywhere}.timeline-person .person-location{display:block;font-size:10px;font-weight:400;color:#62766c;margin-top:3px}
