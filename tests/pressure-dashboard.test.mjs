@@ -115,3 +115,20 @@ test('flagged-person name opens report for selected month instead of opening the
   assert.ok(html.includes('data-chart-action="chart"'),'the chart remains optional');
   assert.ok(html.includes('data-chart-action="report"'),'the full person report remains optional');
 });
+
+test('Company Report button opens the selected-month leadership report without changing employee views',()=>{
+  const {host,action,dialogs}=setup();
+  assert.ok(host.innerHTML.includes('data-chart-action="open-company-report"'));
+  action('select-pressure-month',{pressureIndex:'21'});
+  action('open-company-report');
+  assert.ok(dialogs.length>0);
+  const html=dialogs.at(-1);
+  assert.ok(html.includes('company-report'));
+  assert.ok(html.includes('Company Pattern Report'));
+  assert.ok(html.includes('October 2025'));
+  assert.ok(html.includes('Print / Save as PDF'));
+  assert.ok(html.includes('Red and yellow'));
+  assert.ok(html.includes('Pattern pressure over time'));
+  assert.ok(html.includes('Reporting breakdown'));
+  assert.ok(!html.includes('personal-chart-viewport'));
+});
