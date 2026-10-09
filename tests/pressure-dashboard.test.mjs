@@ -84,3 +84,15 @@ test('pressure columns share each year-month key with the timeline month letters
   action('pressure-later');
   keys();
 });
+
+test('individual monthly pressure display shows a percentage and exact formula basis',()=>{
+  const {host,action,change}=setup();
+  action('select-pressure-month',{pressureIndex:'30'});
+  change('data-chart-pressure-filter','all');
+  assert.ok(host.innerHTML.includes('Pressure %'));
+  assert.ok(host.innerHTML.includes('pressure-person-score'));
+  assert.ok(host.innerHTML.includes('pressure-person-track'));
+  assert.ok(host.innerHTML.includes('Red = active PM/PME/MCOM warning sources'));
+  assert.ok(!host.innerHTML.includes('100/100'));
+  assert.ok(host.innerHTML.includes('pressure-person-track'), 'at least one modeled percent must be rendered');
+});

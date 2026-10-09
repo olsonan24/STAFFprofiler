@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {aggregatePressureMonth,buildPressureSeries,consecutiveRedMonths,personMonthlyPressure} from '../pressure-index.js';
+import {aggregatePressureMonth,buildPressureSeries,consecutiveRedMonths,personMonthlyPressure,calculateIndividualPressure} from '../pressure-index.js';
 import {buildPersonChart} from '../assets/chart-engine.js';
 import {patternIndicator} from '../pattern-indicators.js';
 
@@ -39,10 +39,41 @@ test('monthly index uses the exact canonical timeline fill across year boundarie
   assert.equal(periods[8].monthlyValues.PM,'11/2');
   assert.equal(periods[8].tone,'red');
   const series=buildPressureSeries([periods],12);
-  assert.equal(series[0].pressure,100);assert.equal(series[4].pressure,0);
+  assert.equal(series[0].pressure,100/3);assert.equal(series[4].pressure,0);
 });
 test('consecutive red periods stop at first non-red and include December to January',()=>{
   const months=[fixture('green'),fixture('red'),fixture('red'),fixture('red'),fixture('yellow'),fixture('red')];
   assert.equal(consecutiveRedMonths(months,3),3);
   assert.equal(consecutiveRedMonths(months,5),1);
+});
+
+test('one, two and three distinct monthly warning sources produce proportional 33.3%, 66.7% and 100%',()=>{
+  const a={source:'PM',active:true},b={source:'PME',active:true},c={source:'MCOM',active:true};
+  const once=calculateIndividualPressure('red',[a,a,{source:'PY',active:true}]);
+  assert.equal(once.activeCount,1);
+  assert.equal(once.score,100/3);
+  assert.deepEqual(once.activeSources,['PM']);
+  const twice=calculateIndividualPressure('red',[a,b]);
+  assert.equal(twice.activeCount,2);assert.equal(twice.score,200/3);
+  const three=calculateIndividualPressure('red',[a,b,c]);
+  assert.equal(three.activeCount,3);assert.equal(three.score,100);
+  assert.equal(calculateIndividualPressure('yellow',[]).score,25);
+  assert.equal(calculateIndividualPressure('green',[]).score,0);
+  assert.throws(()=>calculateIndividualPressure('red',[]),/missing canonical/);
+});
+test('company pressure is the arithmetic average of individual monthly percentages, not red headcount × 100',()=>{
+  const people=[
+    {personId:'1',tone:'red',score:calculateIndividualPressure('red',[{source:'PM',active:true}]).score},
+    {personId:'2',tone:'red',score:calculateIndividualPressure('red',[{source:'PM',active:true},{source:'PME',active:true}]).score},
+    {personId:'3',tone:'red',score:calculateIndividualPressure('red',[{source:'PM',active:true},{source:'PME',active:true},{source:'MCOM',active:true}]).score},
+    {personId:'4',tone:'yellow',score:25},
+    {personId:'5',tone:'green',score:0}
+  ];
+  const sum=people.reduce((n,p)=>n+p.score,0);
+  const avg=aggregatePressureMonth(people);
+  assert.equal(avg.points,sum);
+  assert.equal(avg.pressure,sum/5);
+  assert.equal(avg.redCount,3);
+  assert.equal(avg.redShare,60);
+  assert.notEqual(avg.pressure,65,'individual percentages must not collapse all reds to 100');
 });
