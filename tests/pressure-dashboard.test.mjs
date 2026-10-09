@@ -35,7 +35,9 @@ test('overview includes computed pressure chart aligned inside the existing 60-m
   assert.match(html,/Monthly concentration of existing Lettrology alerts/);
   assert.equal((html.match(/data-chart-action="select-pressure-month"/g)||[]).length,60);
   assert.equal((html.match(/data-pressure-index="/g)||[]).length,60);
-  assert.match(html,/Overall compatibility/);
+  assert.doesNotMatch(html,/class="histogram-row"|overall-compatibility-graph|Overall compatibility ·/,'the original green compatibility histogram must not be rendered');
+  assert.match(html,/class="score-cell"/,'existing per-person compatibility bars remain intact');
+  assert.match(html,/<thead><tr class="company-pressure-row"/,'new pressure chart remains the first graph above the timeline');
   assert.match(html,/People Under Pressure/);
 });
 
