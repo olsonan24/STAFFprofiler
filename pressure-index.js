@@ -17,7 +17,7 @@ export function calculateIndividualPressure(tone,monthlyAlerts=[]){
   if(tone==='red'&&activeCount===0)throw new Error('Red monthly indicator is missing canonical PM/PME/MCOM alert sources.');
   if(!Object.hasOwn(PRESSURE_WEIGHTS,tone))throw new Error('Unknown monthly indicator category.');
   return {
-    score:tone==='red'?activeCount/MONTHLY_PRESSURE_SOURCES.length*100:PRESSURE_WEIGHTS[tone],
+    score:tone==='red'?activeCount*100/MONTHLY_PRESSURE_SOURCES.length:PRESSURE_WEIGHTS[tone],
     activeSources,
     activeCount,
     totalSources:MONTHLY_PRESSURE_SOURCES.length,
