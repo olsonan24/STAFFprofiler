@@ -9,7 +9,8 @@ export {reduceWithTrail,formatCompound} from './vendor/lfs/core/lettrology-engin
 export {calculateEssence,calculatePersonalYear,calculateCalendarYear} from './vendor/lfs/core/lettrology-engine/annualEngine.ts';
 export {calculatePersonalMonth,calculatePersonalMonthEssence,calculateMonthlyCombiner} from './vendor/lfs/core/lettrology-engine/monthlyEngine.ts';
 
-export function validatedIdentity(person: {FullName?:string;txtBirthdate?:string}) {
+export function validatedIdentity(person: {FullName?:string;txtBirthdate?:string;NeedsReview?:boolean}) {
+  if(person.NeedsReview)throw new Error('Verify the listed name and birthdate in this person’s details before calculating their chart.');
   const name=normalizeName(person.FullName||'').trim().toUpperCase();
   if(!name || !/^[A-Z ]+$/.test(name))throw new Error('Enter a full birth name using A–Z letters to calculate this chart.');
   const value=(person.txtBirthdate||'').replaceAll('-','/');
@@ -22,7 +23,8 @@ export function validatedIdentity(person: {FullName?:string;txtBirthdate?:string
 
 // Identity values for matching remain available independently of a birthdate.
 // Reuse the student report's letter, vowel and date totals, never ordinal essence totals.
-export function buildCompatibilityIdentity(person: {id?:string;FirstName?:string;FullName?:string;CalledName?:string;txtBirthdate?:string}) {
+export function buildCompatibilityIdentity(person: {id?:string;FirstName?:string;FullName?:string;CalledName?:string;txtBirthdate?:string;NeedsReview?:boolean}) {
+  if(person.NeedsReview)return {id:person.id,positions:{first:null,called:null,whole:null,heart:null,day:null,birth:null,goal:null}};
   const name=(value:string)=>{const normalized=normalizeName(value||'').toUpperCase();return normalized&&/^[A-Z ]+$/.test(normalized)?normalized:null;};
   const whole=name(person.FullName||''),called=name(person.CalledName||'');
   const first=person.FirstName?name(person.FirstName):whole?getWord(whole,1):null;

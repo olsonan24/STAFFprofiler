@@ -29,7 +29,7 @@ export const DEFAULT_CONFIG=Object.freeze({version:'lettrology-user-model-2026-1
   coefficients:Object.freeze({nameName:.85,heartName:.70,nameHeart:.50,nameDay:.50,heartDay:.45,dayBirth:.40,nameBirth:.35,heartBirth:.35,heartGoal:.30,nameGoal:.25,dayGoal:.25,birthGoal:.25})});
 const identityCache=new WeakMap();
 export function identityFor(person){
-  const signature=JSON.stringify([person.id,person.FirstName,person.FullName,person.CalledName,person.txtBirthdate,new Date().toDateString()]);
+  const signature=JSON.stringify([person.id,person.FirstName,person.FullName,person.CalledName,person.txtBirthdate,person.NeedsReview,new Date().toDateString()]);
   const cached=identityCache.get(person);
   if(cached?.signature===signature)return cached.identity;
   const identity=buildCompatibilityIdentity(person);

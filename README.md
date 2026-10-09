@@ -18,14 +18,16 @@ Check locally with `npm run check`, `npm test`, `npm run build`, then `npm run p
 
 ## Explore the workspace
 
-1. Choose **The Blennerhassett** in the permanent client selector to explore the sample workspace.
+1. Choose **The Blennerhassett** in the permanent client selector to explore the supplied staff roster.
 2. Open **Clients** and select **Active jobs**, or use **Jobs** in the sidebar.
 3. Open a placement or shuffle job. Use Monthly / Daily to switch the timeline, and search to find a person.
 4. Hover or focus a month for PYE / PY and monthly values. Click it for chart values.
 5. Select a person's name, then **View their chart**. Explore annual and monthly values using the year controls or age slider.
 6. Start the guided walkthrough from **Take a tour**, the sidebar tutorial card, or **Help**.
 
-Sample people and birthdates are fictional. Upgrades preserve user-created records and do not re-create deleted examples.
+The Blennerhassett staff roster contains 76 unique entries transcribed from the user's screenshots, including the follow-up corrections **Audrey Moodie** and **Richard Kyle Kessell**. Middle initials are omitted; written-out middle names are retained. Both Full Name and Called Name use the listed name. Nicknames, including Kyle, are reference notes and do not affect calculations. Any record flagged **Needs review** has unavailable scores until its name and date are verified in staff details.
+
+The previous 85 fictional staff records are replaced only when untouched; edited and user-created records are preserved. Removed samples have a reversible archive in the local workspace data. The main staff compatibility job selects all 76 roster entries; select a real reference person using **Shuffle to this person**. Applicants and other example jobs remain marked as samples. Roster installation runs once and does not re-create deleted staff records.
 
 ## What works
 
