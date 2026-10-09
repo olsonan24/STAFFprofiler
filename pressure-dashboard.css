@@ -76,3 +76,7 @@
 @media(max-width:1080px){.pressure-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.pressure-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pressure-focus-nav{flex-wrap:wrap}.pressure-focus-nav h3{font-size:24px}.pressure-copy h3{font-size:20px}.pressure-plot{height:175px;min-height:175px}.pressure-focus{padding:15px}}
 @media(prefers-reduced-motion:reduce){.pressure-bar{transition:none}}
+
+/* Match the pressure bars, month letters and employee cells on one common sixty-track grid. */
+.timeline-table .pressure-columns,.timeline-table .month-labels,.timeline-table .timeline-months{grid-template-columns:repeat(60,minmax(0,1fr));column-gap:2px}
+.timeline-table .month-labels .pressure-active-label{color:#235d43!important;font-weight:900;background:#e0efe4;border-radius:2px}
