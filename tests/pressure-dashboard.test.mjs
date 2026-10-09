@@ -47,7 +47,7 @@ test('month selection, graph metrics, and year navigation remain connected to th
   assert.match(host.innerHTML,/class="pressure-focus"/,'clicking a graph bar opens the month investigation');
   assert.match(host.innerHTML,/data-chart-pressure-period/);
   action('pressure-overview');
-  assert.match(host.innerHTML,/data-pressure-index="10" aria-label=/);
+  assert.match(host.innerHTML,/data-pressure-index="10"[^>]*aria-label=/);
   assert.match(host.innerHTML,/data-pressure-index="10"[^>]*aria-pressed="true"/);
   change('data-chart-pressure-metric','redCount');
   assert.match(host.innerHTML,/Red-alert people/);
