@@ -1,3 +1,4 @@
+import {buildPersonReport,renderPersonReport,renderDescriptionLibrary} from './person-report.js';
 import {renderTimelineSheet} from './timeline-sheet.js';
 import {PMEI_PLANES} from './pmei.js';
 import {buildPersonChart,buildTimelineChart,formatCompound} from './assets/chart-engine.js';
@@ -8,7 +9,7 @@ export function composition(pmei){
   const summary=pmei.totalLetters?details.join(', '):'PMEI unavailable: add a full birth name with A–Z letters.';
   return `<div class="profile-bar" role="img" aria-label="${summary}" title="${summary}">${PMEI_PLANES.map((plane,i)=>`<span class="profile-segment segment-${i}" style="width:${pmei[plane].percentage}%" title="${details[i]}" data-tooltip="${details[i]}"></span>`).join('')}</div>`;
 }
-export function createPersonalCharts({personFor,dialog,esc}) {
+export function createPersonalCharts({personFor,dialog,esc,canBrowseDescriptions=()=>false}) {
   let selectedPerson=null,focusYear=new Date().getFullYear(),selectedMonth=new Date().getMonth()+1,fitSheet=true,chartZoom=100,resizeObserver;
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const sheet=calc=>renderTimelineSheet(calc,{personId:selectedPerson,selectedMonth});
@@ -43,9 +44,12 @@ export function createPersonalCharts({personFor,dialog,esc}) {
     resizeObserver?.disconnect();
     requestAnimationFrame(()=>{fit();const viewport=document.querySelector('#personal-chart-viewport');if(viewport){resizeObserver=new ResizeObserver(fit);resizeObserver.observe(viewport);}});
   }
-  function report(id){const p=personFor(id);if(!p)return;let calc;try{calc=buildPersonChart(p)}catch{}dialog('Report for '+(p.CalledName||p.FullName),`<p>Calculated chart values are available below. Narrative interpretations and PDF reports have not yet been connected.</p><div class="chart-report-sections">${calc?[['Full name',calc.report.fullLettersTotal],['Heart’s desire',calc.report.hdcTotal],['Birthforce',calc.report.birthForce],['Ultimate goal',calc.report.ultimateGoal],['Personal Year Essence',formatCompound(calc.focus.ess)],['Personal Year',formatCompound(calc.focus.py)]].map(([t,v])=>`<details><summary>${t}<strong>${esc(v)}</strong></summary><p>Calculation available. No narrative interpretation supplied.</p></details>`).join(''):'<p>Add a full birth name and birthdate to calculate report values.</p>'}</div>`,true);}
+  function report(id,year=new Date().getFullYear()){const p=personFor(id);if(!p)return;dialog('Report for '+(p.CalledName||p.FullName),renderPersonReport(buildPersonReport(p,year),esc,{canBrowseDescriptions:canBrowseDescriptions()}),true);}
   function handleClick(t){
     const a=t.dataset.chartAction;
+    if(a==='update-report-year'){const field=document.querySelector('[data-report-year]');if(field?.reportValidity())report(t.dataset.person,Number(field.value));return;}
+    if(a==='description-library'&&canBrowseDescriptions()){dialog('Other insights · Source reference library',renderDescriptionLibrary('First Name Number',1,esc),true);return;}
+    if(a==='print-report'){window.print();return;}
     if(a==='fit-sheet'){fitSheet=!fitSheet;fit();return;}
     if(a==='sheet-month'){selectedMonth=Number(t.dataset.month);show(selectedPerson,Number(t.dataset.year));return;}
     if(a==='today')selectedMonth=new Date().getMonth()+1;
@@ -60,7 +64,7 @@ export function createPersonalCharts({personFor,dialog,esc}) {
     try{const calc=buildTimelineChart(p,year);if(target.id==='chart-month')selectedMonth=Number(target.value);refresh(calc);target.setCustomValidity('');}
     catch{if(target.id==='chart-year')target.setCustomValidity('Choose a valid year between birth and 254 years after birth.');}
   }
-  function handleChange(e){if(e.target.id==='chart-year'){handleInput(e);e.target.reportValidity();}}
+  function handleChange(e){if(e.target.matches?.('[data-description-category],[data-description-number]')){if(!canBrowseDescriptions())return;const category=e.target.matches('[data-description-category]')?e.target.value:e.target.dataset.category;const number=e.target.matches('[data-description-number]')?Number(e.target.value):1;dialog('Other insights · Source reference library',renderDescriptionLibrary(category,number,esc),true);return;}if(e.target.matches?.('[data-report-year]')){if(!e.target.reportValidity())return;report(e.target.dataset.person,Number(e.target.value));return;}if(e.target.id==='chart-year'){handleInput(e);e.target.reportValidity();}}
   addEventListener('resize',fit);
   return {show,report,handleClick,handleInput,handleChange};
 }
