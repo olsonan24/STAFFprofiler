@@ -7,6 +7,7 @@ import {calculatePMEI} from './pmei.js';
 import {patternIndicator,periodChartSummary,timelineCalculations} from './pattern-indicators.js';
 import {personMonthlyPressure,buildPressureSeries} from './pressure-index.js';
 import {pressureGraphRow,pressureFocus,periodLabel} from './pressure-dashboard.js';
+import {buildFlaggedMonthReport,renderFlaggedMonthReport} from './flagged-month-report.js';
 const names=['January','February','March','April','May','June','July','August','September','October','November','December'];
 export function createChartWorkspace({db,root,modal,closeDialog,go,notify,visible,esc,persist=()=>true,canVerifyTimeline=()=>false}) {
   let job=null,rows=[],dayMode=false,personGroup='staff',sortMode='whole',referencePerson=null,comparisons=new Map();
@@ -63,7 +64,18 @@ export function createChartWorkspace({db,root,modal,closeDialog,go,notify,visibl
     if(a==='select-pressure-month'){const index=Number(t.dataset.pressureIndex);if(Number.isInteger(index)&&pressurePeriods[index]){selectedPressureKey=pressurePeriods[index].year+'-'+pressurePeriods[index].monthIndex;pressureView='people';render(job);}return true;}
     if(a==='pressure-prev'||a==='pressure-next'){const i=pressurePeriods.findIndex(p=>p.year+'-'+p.monthIndex===selectedPressureKey)+(a==='pressure-prev'?-1:1);if(pressurePeriods[i]){selectedPressureKey=pressurePeriods[i].year+'-'+pressurePeriods[i].monthIndex;render(job);}return true;}
     if(a==='pressure-earlier'||a==='pressure-later'){timelineCenterYear=(timelineCenterYear??new Date().getFullYear())+(a==='pressure-earlier'?-5:5);selectedPressureKey=null;render(job);return true;}
-    if(a==='open-pressure-person'){personal.show(id);return true;}
+    if(a==='open-pressure-report'){
+      const p=personFor(id),index=pressurePeriods.findIndex(period=>period.year+'-'+period.monthIndex===selectedPressureKey);
+      const month=personMonthRows.find(row=>row.personId===id)?.months[index],period=pressurePeriods[index];
+      if(!p||!month||!period)return true;
+      try{
+        const report=buildFlaggedMonthReport(p,period,month);
+        dialog('Monthly report · '+periodLabel(period),renderFlaggedMonthReport(report,esc),true);
+      }catch(error){
+        dialog('Monthly report unavailable','<p>'+esc(error.message)+'</p>');
+      }
+      return true;
+    }
     if(a==='daily'||a==='monthly'){dayMode=a==='daily';render(job);}if(a==='person')personMenu(id,job.mode==='shuffle'?'staff':'applicants');if(a==='chart')personal.show(id);if(a==='report')personal.report(id);if(a==='edit')go(`/${personGroup}/${id}`);if(a==='period')period(t);
     if(a==='reshuffle'){const previous=job.ReferencePersonID;job.ReferencePersonID=id;if(persist()){closeDialog();render(job);notify('Reference changed. Compatibility recalculated.');}else{if(previous===undefined)delete job.ReferencePersonID;else job.ReferencePersonID=previous;}}personal.handleClick(t);return true;
   }
