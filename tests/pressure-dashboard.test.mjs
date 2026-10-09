@@ -47,7 +47,7 @@ test('month selection, graph metrics, and year navigation remain connected to th
   assert.match(host.innerHTML,/class="pressure-focus"/,'clicking a graph bar opens the month investigation');
   assert.match(host.innerHTML,/data-chart-pressure-period/);
   action('pressure-overview');
-  assert.match(host.innerHTML,/data-pressure-index="10" aria-label=/);
+  assert.match(host.innerHTML,/data-pressure-index="10"[^>]*aria-label=/);
   assert.match(host.innerHTML,/data-pressure-index="10"[^>]*aria-pressed="true"/);
   change('data-chart-pressure-metric','redCount');
   assert.match(host.innerHTML,/Red-alert people/);
@@ -69,4 +69,18 @@ test('People Under Pressure filters and month picker display individual model re
   assert.match(host.innerHTML,/data-chart-action="open-pressure-person"/);
   action('pressure-overview');
   assert.match(host.innerHTML,/class="company-pressure-row"/);
+});
+
+test('pressure columns share each year-month key with the timeline month letters',()=>{
+  const {host,action}=setup();
+  function keys(){
+    const tags=host.innerHTML.match(/<(?:button|span)[^>]*data-month-key="[^"]+"[^>]*>/g)||[];
+    const bars=tags.filter(x=>x.includes('pressure-column')).map(x=>x.match(/data-month-key="([^"]+)"/)[1]);
+    const labels=tags.filter(x=>x.includes('<span')).map(x=>x.match(/data-month-key="([^"]+)"/)[1]);
+    assert.equal(bars.length,60);
+    assert.deepEqual(bars,labels);
+  }
+  keys();
+  action('pressure-later');
+  keys();
 });
