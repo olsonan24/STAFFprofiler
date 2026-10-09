@@ -80,3 +80,11 @@
 /* Match the pressure bars, month letters and employee cells on one common sixty-track grid. */
 .timeline-table .pressure-columns,.timeline-table .month-labels,.timeline-table .timeline-months{grid-template-columns:repeat(60,minmax(0,1fr));column-gap:2px}
 .timeline-table .month-labels .pressure-active-label{color:#235d43!important;font-weight:900;background:#e0efe4;border-radius:2px}
+
+/* Individual monthly Lettrology pressure index: proportional modeled alert channels. */
+.pressure-person-score{display:flex;flex-direction:column;gap:5px;min-width:100px;max-width:145px}
+.pressure-person-score strong{font-weight:800;font-size:16px;color:#a83e2e;font-variant-numeric:tabular-nums}
+.pressure-person-score small{font-size:10px;color:#77867a;font-weight:500;white-space:nowrap}
+.pressure-person-track{display:block;overflow:hidden;width:100%;height:7px;border-radius:6px;background:#f1ede8}
+.pressure-person-track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#c58e36,#ed7254);transition:width .18s ease}
+@media(prefers-reduced-motion:reduce){.pressure-person-track i{transition:none}}
