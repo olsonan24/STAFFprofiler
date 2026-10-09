@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {REPORT_SECTIONS,descriptionFor,buildPersonReport,renderPersonReport,renderDescriptionLibrary} from '../person-report.js';
+import {REPORT_SECTIONS,descriptionFor,buildPersonReport,renderPersonReport,renderDescriptionLibrary,buildReportYearExplorer,renderReportYearExplorer,renderReportYearInsights,renderPrintablePersonReport} from '../person-report.js';
+import {annualBars,patternIndicator} from '../pattern-indicators.js';
 import {DESCRIPTION_INDEX,DESCRIPTION_TEXTS,FULL_DESCRIPTION_INDEX,FULL_DESCRIPTION_TEXTS} from '../report-descriptions.js';
 import {buildCompatibilityIdentity,buildPersonChart} from '../assets/chart-engine.js';
 const person={id:'p',FullName:'Alex Jordan Smith',CalledName:'Alex Smith',txtBirthdate:'29-01-1970',CountryLocation:'New Zealand'};
@@ -73,4 +74,55 @@ test('personal descriptions exclude sensitive health inferences while complete r
   assert.ok(FULL_DESCRIPTION_TEXTS.some(text=>clinical.test(text)));
   assert.ok(DESCRIPTION_TEXTS.some(text=>/reflect their personality/.test(text)));
   assert.ok(FULL_DESCRIPTION_TEXTS.every(text=>!/reflect of their personality|\bthem self\b|\bthem selves\b/.test(text)));
+});
+
+test('every explorer year reuses canonical monthly colors, birthday leaves and separate annual bands',()=>{
+  const explorer=buildReportYearExplorer(person,2026),calc=buildPersonChart(person,2026,6);
+  assert.deepEqual(explorer.years.map(item=>item.year),Array.from({length:13},(_,i)=>2020+i));
+  for(const [i,item] of explorer.years.entries()){
+    const annual=calc.years[i],bands=annualBars(annual);
+    assert.equal(item.topBar,bands.topBar);assert.equal(item.bottomBar,bands.bottomBar);
+    assert.deepEqual(item.months,annual.months.map((month,index)=>patternIndicator(annual,month,1,index)));
+    assert.equal(item.attention,bands.topBar==='red'||bands.bottomBar==='red'||item.months.some(month=>month.tone==='red'));
+  }
+  const html=renderReportYearExplorer(explorer,esc);
+  assert.equal((html.match(/data-chart-action="report-explore-year"/g)||[]).length,13);
+  assert.equal((html.match(/class="year-month /g)||[]).length,156);
+  assert.match(html,/data-year="2013"/);assert.match(html,/data-year="2039"/);
+  assert.match(html,/aria-expanded="false" aria-controls="report-year-panel"/);
+});
+
+test('year bounds and incomplete identities never produce invented colors or descriptions',()=>{
+  const first=buildReportYearExplorer(person,1970),last=buildReportYearExplorer(person,2224);
+  assert.equal(first.years[0].year,1970);assert.equal(last.years.at(-1).year,2224);
+  assert.match(renderReportYearExplorer(first,esc),/disabled>← Earlier years/);
+  assert.match(renderReportYearExplorer(last,esc),/disabled>Later years/);
+  assert.equal(buildReportYearExplorer(person,1969).years.length,0);
+  assert.equal(buildReportYearExplorer({...person,NeedsReview:true},2026).years.length,0);
+  const missing=buildReportYearExplorer({...person,txtBirthdate:''},2026);
+  assert.equal(missing.years.length,0);assert.ok(missing.error);
+  assert.doesNotMatch(renderReportYearExplorer(missing,esc),/report-year-card/);
+});
+
+test('selected year narratives stay ordered PYE, PY, COM and are independent of the main report year',()=>{
+  const selected=buildPersonReport(person,2028),html=renderReportYearInsights(selected,esc);
+  assert.ok(html.indexOf('Present attitude toward life')<html.indexOf('Annual trends'));
+  assert.ok(html.indexOf('Annual trends')<html.indexOf('Approaching the year'));
+  for(const section of selected.sections.filter(section=>section.annual))assert.ok(html.includes(esc(section.description.text.split(/\n\s*\n/).at(-1).trim())));
+  assert.match(html,/2028/);assert.match(html,/close-report-year/);
+  const report=renderPersonReport(buildPersonReport(person,2026),esc);
+  assert.doesNotMatch(report,/Description sources|report-source-details/);
+  assert.match(report,/data-chart-action="report-section" data-section="report-section-0"/);
+  assert.match(report,/id="report-year-panel"[^>]*hidden/);
+  const library=renderDescriptionLibrary('Destiny',1,esc);
+  assert.match(library,/back-to-report/);assert.doesNotMatch(library,/a warning does not make/);
+});
+
+test('print preview contains all nine narratives in an uncluttered branded document',()=>{
+  const report=buildPersonReport(person,2026),html=renderPrintablePersonReport(report,esc);
+  assert.equal((html.match(/class="report-section"/g)||[]).length,9);
+  assert.match(html,/STAFF PROFILER/);assert.match(html,/PERSON REPORT · 2026/);
+  assert.match(html,/print-report-now/);assert.match(html,/back-to-report/);
+  assert.doesNotMatch(html,/report-year-explorer|Description sources|<input|<select/);
+  for(const section of report.sections)assert.ok(html.includes(esc(section.description.text.split(/\n\s*\n/).at(-1).trim())));
 });

@@ -1,4 +1,4 @@
-import {buildPersonReport,renderPersonReport,renderDescriptionLibrary} from './person-report.js';
+import {buildPersonReport,renderPersonReport,renderDescriptionLibrary,buildReportYearExplorer,renderReportYearExplorer,renderReportYearInsights,renderPrintablePersonReport} from './person-report.js';
 import {renderTimelineSheet} from './timeline-sheet.js';
 import {PMEI_PLANES} from './pmei.js';
 import {buildPersonChart,buildTimelineChart,formatCompound} from './assets/chart-engine.js';
@@ -11,6 +11,7 @@ export function composition(pmei){
 }
 export function createPersonalCharts({personFor,dialog,esc,canBrowseDescriptions=()=>false}) {
   let selectedPerson=null,focusYear=new Date().getFullYear(),selectedMonth=new Date().getMonth()+1,fitSheet=true,chartZoom=100,resizeObserver;
+  let reportPerson=null,reportYear=null,explorerCenter=null,openYear=null,reportReturn=null;
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const sheet=calc=>renderTimelineSheet(calc,{personId:selectedPerson,selectedMonth});
   function details(calc){
@@ -44,12 +45,43 @@ export function createPersonalCharts({personFor,dialog,esc,canBrowseDescriptions
     resizeObserver?.disconnect();
     requestAnimationFrame(()=>{fit();const viewport=document.querySelector('#personal-chart-viewport');if(viewport){resizeObserver=new ResizeObserver(fit);resizeObserver.observe(viewport);}});
   }
-  function report(id,year=new Date().getFullYear()){const p=personFor(id);if(!p)return;dialog('Report for '+(p.CalledName||p.FullName),renderPersonReport(buildPersonReport(p,year),esc,{canBrowseDescriptions:canBrowseDescriptions()}),true);}
+  function scrollToReportPart(element){if(!element)return;element.focus({preventScroll:true});element.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+  function dismissYearInsights(target){
+    if(openYear===null)return false;
+    const panel=document.querySelector('#report-year-panel');
+    if(!panel||panel.hidden||target?.closest('#report-year-panel,.report-year-cards,.report-year-range'))return false;
+    const closingYear=openYear,restoreFocus=panel.contains(document.activeElement);
+    panel.hidden=true;openYear=null;
+    document.querySelectorAll('[data-chart-action="report-explore-year"]').forEach(button=>button.setAttribute('aria-expanded','false'));
+    if(restoreFocus)document.querySelector(`[data-chart-action="report-explore-year"][data-year="${closingYear}"]`)?.focus({preventScroll:true});
+    return true;
+  }
+  function chooseReportYear(year,scroll=true){
+    const p=personFor(reportPerson),panel=document.querySelector('#report-year-panel');if(!p||!panel)return;
+    panel.innerHTML=renderReportYearInsights(buildPersonReport(p,year),esc);panel.hidden=false;openYear=year;
+    document.querySelectorAll('[data-chart-action="report-explore-year"]').forEach(button=>button.setAttribute('aria-expanded',String(Number(button.dataset.year)===year)));
+    if(scroll)scrollToReportPart(panel);
+  }
+  function report(id,year=new Date().getFullYear(),restore=null){
+    const p=personFor(id);if(!p)return;reportPerson=id;reportYear=year;explorerCenter=restore?.center??year;openYear=null;
+    dialog('Report for '+(p.CalledName||p.FullName),renderPersonReport(buildPersonReport(p,year),esc,{canBrowseDescriptions:canBrowseDescriptions()}),true);
+    if(restore){
+      document.querySelector('[data-report-year-range]').innerHTML=renderReportYearExplorer(buildReportYearExplorer(p,explorerCenter),esc);
+      if(restore.openYear!==null)chooseReportYear(restore.openYear,false);
+      document.querySelector('.dialog-content:has(.person-report) .dialog-body').scrollTop=restore.scroll;
+    }
+  }
   function handleClick(t){
     const a=t.dataset.chartAction;
+    if(a==='report-section'){const section=document.getElementById(t.dataset.section);if(section){section.tabIndex=-1;scrollToReportPart(section);}return;}
+    if(a==='report-explore-year'){chooseReportYear(Number(t.dataset.year));return;}
+    if(a==='close-report-year'){const year=openYear;dismissYearInsights();document.querySelector(`[data-chart-action="report-explore-year"][data-year="${year}"]`)?.focus({preventScroll:true});return;}
+    if(a==='report-year-range'){const p=personFor(reportPerson);if(!p)return;explorerCenter=Number(t.dataset.year);document.querySelector('[data-report-year-range]').innerHTML=renderReportYearExplorer(buildReportYearExplorer(p,explorerCenter),esc);if(openYear!==null)chooseReportYear(openYear,false);return;}
+    if(a==='back-to-report'&&reportPerson){report(reportPerson,reportYear,reportReturn);return;}
     if(a==='update-report-year'){const field=document.querySelector('[data-report-year]');if(field?.reportValidity())report(t.dataset.person,Number(field.value));return;}
-    if(a==='description-library'&&canBrowseDescriptions()){dialog('Other insights · Source reference library',renderDescriptionLibrary('First Name Number',1,esc),true);return;}
-    if(a==='print-report'){window.print();return;}
+    if(a==='description-library'&&canBrowseDescriptions()){reportReturn={center:explorerCenter,openYear,scroll:document.querySelector('.dialog-content:has(.person-report) .dialog-body')?.scrollTop||0};dialog('Other insights',renderDescriptionLibrary('First Name Number',1,esc),true);return;}
+    if(a==='print-report'){reportReturn={center:explorerCenter,openYear,scroll:document.querySelector('.dialog-content:has(.person-report) .dialog-body')?.scrollTop||0};const p=personFor(reportPerson);if(p)dialog('Print preview',renderPrintablePersonReport(buildPersonReport(p,reportYear),esc),true);return;}
+    if(a==='print-report-now'){window.print();return;}
     if(a==='fit-sheet'){fitSheet=!fitSheet;fit();return;}
     if(a==='sheet-month'){selectedMonth=Number(t.dataset.month);show(selectedPerson,Number(t.dataset.year));return;}
     if(a==='today')selectedMonth=new Date().getMonth()+1;
@@ -64,7 +96,8 @@ export function createPersonalCharts({personFor,dialog,esc,canBrowseDescriptions
     try{const calc=buildTimelineChart(p,year);if(target.id==='chart-month')selectedMonth=Number(target.value);refresh(calc);target.setCustomValidity('');}
     catch{if(target.id==='chart-year')target.setCustomValidity('Choose a valid year between birth and 254 years after birth.');}
   }
-  function handleChange(e){if(e.target.matches?.('[data-description-category],[data-description-number]')){if(!canBrowseDescriptions())return;const category=e.target.matches('[data-description-category]')?e.target.value:e.target.dataset.category;const number=e.target.matches('[data-description-number]')?Number(e.target.value):1;dialog('Other insights · Source reference library',renderDescriptionLibrary(category,number,esc),true);return;}if(e.target.matches?.('[data-report-year]')){if(!e.target.reportValidity())return;report(e.target.dataset.person,Number(e.target.value));return;}if(e.target.id==='chart-year'){handleInput(e);e.target.reportValidity();}}
+  function handleChange(e){if(e.target.matches?.('[data-description-category],[data-description-number]')){if(!canBrowseDescriptions())return;const category=e.target.matches('[data-description-category]')?e.target.value:e.target.dataset.category;const number=e.target.matches('[data-description-number]')?Number(e.target.value):1;dialog('Other insights',renderDescriptionLibrary(category,number,esc),true);return;}if(e.target.matches?.('[data-report-year]')){if(!e.target.reportValidity())return;report(e.target.dataset.person,Number(e.target.value));return;}if(e.target.id==='chart-year'){handleInput(e);e.target.reportValidity();}}
   addEventListener('resize',fit);
-  return {show,report,handleClick,handleInput,handleChange};
+  addEventListener('keydown',event=>{if(event.key==='Escape'&&dismissYearInsights()){event.preventDefault();event.stopImmediatePropagation();}},true);
+  return {show,report,handleClick,handleInput,handleChange,dismissYearInsights};
 }
