@@ -88,3 +88,33 @@
 .pressure-person-track{display:block;overflow:hidden;width:100%;height:7px;border-radius:6px;background:#f1ede8}
 .pressure-person-track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#c58e36,#ed7254);transition:width .18s ease}
 @media(prefers-reduced-motion:reduce){.pressure-person-track i{transition:none}}
+
+/* Focused month-specific report displayed from the People Under Pressure list. */
+.flagged-month-report{color:#284a36;max-width:920px;margin:auto}
+.flagged-month-cover{padding:26px 30px;background:linear-gradient(125deg,#f1f6ed,#fff);border:1px solid #dfe8db;border-radius:12px}
+.flagged-month-cover h3{font:600 32px/1.2 Georgia,serif;margin:12px 0 8px;color:#1e4936}
+.flagged-month-cover>p{font-size:12px;line-height:1.7;color:#617466;margin:8px 0}
+.flagged-month-headline{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.flagged-month-headline>strong{font:700 30px system-ui,sans-serif;color:#b64632}
+.flagged-month-headline>span:last-child{font-size:11px;color:#6f806f}
+.flagged-month-section{padding:25px 5px;border-bottom:1px solid #e3eae0}
+.flagged-month-section h3{font:600 19px/1.3 Georgia,serif;margin:0 0 10px;color:#254b36}
+.flagged-month-section>p{font-size:13px;line-height:1.8;color:#586b5e;margin:0 0 14px}
+.flagged-month-section ul{margin:8px 0 18px;padding-left:22px;color:#455f4c;font-size:13px;line-height:1.8}
+.flagged-month-section li{margin:5px 0}
+.flagged-month-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.flagged-month-channel{border:1px solid #e1eadb;border-radius:10px;padding:17px;background:#f9fbf7;min-width:0}
+.flagged-month-channel.is-flagged{border-color:#f0b8a8;background:#fff7f3}
+.flagged-month-channel-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.flagged-month-source{font-size:10px;font-weight:800;color:#ae5541;letter-spacing:.6px}
+.flagged-month-channel h4{font-size:13px;font-weight:700;color:#234d37;margin:6px 0}
+.flagged-month-channel p{font-size:11px;line-height:1.65;color:#657868;margin:0}
+.flagged-month-code{font-size:13px;color:#1b5d3d;font-weight:800;font-variant-numeric:tabular-nums}
+.flagged-month-channel .flagged-month-trigger{font-size:11px;color:#9c4e3d;margin-top:12px}
+.flagged-month-annual{border:1px solid #e1e9db;border-radius:8px;background:#fff;padding:14px;margin:9px 0}
+.flagged-month-annual summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;color:#2a5238;font-size:12px}
+.flagged-month-annual>p{font-size:12px;line-height:1.8;color:#455e4d;margin:12px 0}
+.flagged-month-annual-label{font-weight:700}
+.flagged-month-actions{display:flex;gap:10px;flex-wrap:wrap;padding:22px 5px 10px}
+.flagged-month-disclaimer{color:#64766a;font-size:11px;line-height:1.7;margin:12px 5px 4px}
+@media(max-width:740px){.flagged-month-cover{padding:18px}.flagged-month-cover h3{font-size:25px}.flagged-month-channels{grid-template-columns:1fr}.flagged-month-section{padding:19px 2px}}
