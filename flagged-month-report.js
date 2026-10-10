@@ -1,3 +1,4 @@
+import {renderAnnualMarkers,personAnnualMarkers} from './chart-markers.js';
 import {buildPersonReport} from './person-report.js';
 import {formatCompound} from './assets/chart-engine.js';
 
@@ -61,6 +62,7 @@ export function renderFlaggedMonthReport(report,esc){
     +'<section class="flagged-month-section"><h3>Why this month was flagged</h3><p>The existing Lettrology engine generated the alert from these calculations. A red month means at least one PM, PME or MCOM trail contains 11, 13 or 16; this does not identify an event that will happen.</p><ul class="flagged-month-reasons">'+exactReasons+'</ul><div class="flagged-month-channels">'+triggerRows+'</div></section>'
     +'<section class="flagged-month-section"><h3>What the percentage means</h3><p>'+esc(signal.tone==='red'?sourceCount+' distinct red monthly sources ÷ 3 total monthly sources × 100 = '+formatPercent(signal.score):signal.tone==='yellow'?'The system assigns 25% to a yellow mirrored-digit indicator; this is a configurable model weight.':'No monthly warnings were triggered, resulting in 0%.')+'</p><p>This is the share or weight of flagged Lettrology indicators, not a measured level of stress, a health assessment, or a prediction of work performance.</p></section>'
     +(checkIn?'<section class="flagged-month-section">'+checkIn+'</section>':'')
+    +renderAnnualMarkers(signal.annualMarkers||personAnnualMarkers(person,year),esc)
     +'<section class="flagged-month-section"><h3>Annual background from the existing report</h3><p>The yearly environment (PY) and yearly internal experience (PYE) provide context. Their descriptions come from the existing report catalogue; these are not additional monthly triggers.</p>'+annualBlocks+'</section>'
     +'<footer class="flagged-month-actions"><button type="button" class="btn btn-primary" data-chart-action="report" data-person="'+esc(person.id)+'">Open full personal report</button><button type="button" class="btn btn-outline-secondary" data-chart-action="chart" data-person="'+esc(person.id)+'">View calculated chart</button></footer>'
     +'<p class="flagged-month-disclaimer">Interpretations are symbolic discussion aids. Do not infer illness, personal distress or employment suitability from an alert alone.</p></article>';

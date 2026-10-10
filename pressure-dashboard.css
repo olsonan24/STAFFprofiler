@@ -42,6 +42,20 @@
 .pressure-color-segment{display:block;width:100%;flex-shrink:0}
 .pressure-color-summary{display:grid;gap:6px;margin-bottom:12px;font-size:11px;line-height:1.5}
 .pressure-color-summary span{display:flex;align-items:center;gap:5px}
+.chart-review-controls{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px;background:#f3f7f0;border-block:1px solid #dce5d7}
+.chart-review-controls label{display:grid;gap:4px;font-size:11px;color:#385243}
+.chart-review-controls select{border:1px solid #cfdccf;border-radius:5px;background:#fff;padding:6px;color:#264b35;max-width:210px}
+.chart-review-controls p{flex-basis:100%;font-size:11px;margin:0;color:#617865}
+.timeline-table tr.review-muted{opacity:.26}.timeline-table tr.review-match>th{box-shadow:inset 4px 0 #2d674d}
+.timeline-table tr[hidden]{display:none!important}
+.review-group-heading th{background:#e9f1e5!important;color:#254638;font-size:12px;padding:10px 16px!important;text-align:left!important}
+.timeline-marker-summary{display:block;font-size:9px;line-height:1.5;color:#55715e;padding:2px 8px;max-width:250px;white-space:normal}
+.roster-letter-marker{font-size:10px;line-height:1.4;border:1px solid #c5d8bf;border-radius:5px;background:#edf5e8;color:#365931;padding:3px 6px}
+.annual-marker-card{border:1px solid #dce5d7;background:#fafcf8;border-radius:8px;padding:14px;margin:14px 0;text-align:left}
+.annual-marker-card h3{font-size:16px;margin:0 0 8px}.annual-marker-card h4{font-size:13px;margin:10px 0 5px}
+.annual-marker-card p,.annual-marker-card li{font-size:12px;line-height:1.6}.annual-marker-card .marker-context{color:#617865;font-size:11px}
+.annual-marker-card.marker-paired{border-left:4px solid #925d27}
+.timeline-table tr.marker-paired>th,.pressure-people-table tr.marker-paired>th{box-shadow:inset 5px 0 #925d27;background:#fff4df}
 .pressure-views{display:flex;gap:3px;background:#f0f3ec;border:1px solid #e0e7db;padding:3px;border-radius:8px}
 .pressure-views button{padding:9px 12px;background:transparent;border:0;border-radius:6px;color:#55715e;font:600 11px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .pressure-views button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #15372413;color:#164734}

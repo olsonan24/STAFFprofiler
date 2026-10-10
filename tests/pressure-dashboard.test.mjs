@@ -3,6 +3,39 @@ import assert from 'node:assert/strict';
 import {createChartWorkspace} from '../charts.js';
 import {pressureGraphRow} from '../pressure-dashboard.js';
 import {aggregatePressureMonth} from '../pressure-index.js';
+import {pressureFocus} from '../pressure-dashboard.js';
+
+test('overview filters highlight or isolate people without changing the aggregate or compatibility order',()=>{
+  const {host,change,action}=setup();
+  const average=host.innerHTML.match(/<strong>([\d.]+%)<\/strong>/)[1];
+  change('data-chart-review-color','green');
+  assert.match(host.innerHTML,/class="review-(?:match|muted)"/);
+  change('data-chart-review-display','only');
+  assert.equal(host.innerHTML.match(/<strong>([\d.]+%)<\/strong>/)[1],average);
+  change('data-chart-review-color','all');
+  change('data-chart-review-group','annual');
+  assert.match(host.innerHTML,/review-group-heading/);
+  change('data-chart-review-letters','any');
+  change('data-chart-review-period','10');
+  assert.match(host.innerHTML,/data-pressure-index="10"[^>]*aria-pressed="true"/);
+  action('daily');
+  assert.doesNotMatch(host.innerHTML,/class="chart-review-controls"/,'daily copies cannot receive monthly review filtering');
+  action('monthly');
+  assert.match(host.innerHTML,/class="chart-review-controls"/);
+});
+
+test('month investigation isolates amber and green and reports complete colour runs',()=>{
+  const make=(id,tone,month)=>({personId:id,tone,year:2026,month,score:tone==='yellow'?25:0,reasons:[],pressure:{activeCount:0,totalSources:3}});
+  const rows=[{personId:'a',name:'Amber Person',months:[make('a','yellow',1),make('a','yellow',2),make('a','green',3)]},
+    {personId:'b',name:'Green Person',months:[make('b','green',1),make('b','green',2),make('b','green',3)]}];
+  const props={series:[0,1,2].map(i=>aggregatePressureMonth(rows.map(row=>row.months[i]))),personMonths:rows,periods:[0,1,2].map(monthIndex=>({year:2026,monthIndex})),selectedIndex:1,esc:String};
+  const amber=pressureFocus({...props,filter:'yellow'});
+  assert.match(amber,/data-review-person="a"/);assert.doesNotMatch(amber,/data-review-person="b"/);
+  assert.match(amber,/2 Amber months · January 2026–February 2026/);
+  const green=pressureFocus({...props,filter:'green'});
+  assert.match(green,/data-review-person="b"/);assert.doesNotMatch(green,/data-review-person="a"/);
+  assert.match(green,/3 Green months · January 2026–March 2026/);
+});
 
 test('colour shares use every eligible monthly cell and retain the original average',()=>{
   const series=[aggregatePressureMonth([{tone:'red',score:100},{tone:'yellow',score:25},{tone:'green',score:0},{tone:'green',score:0},null])];
