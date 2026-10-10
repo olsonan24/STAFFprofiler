@@ -1,6 +1,7 @@
 import {installChartExamples} from './chart-data.js';
 import {installBlennerhassettStaff} from './blennerhassett-staff.js';
 import {installWorldLeaders} from './world-leaders-staff.js';
+import {installNZPoliticalWatch} from './nz-political-watch-staff.js';
 import {createChartWorkspace} from './charts.js';
 import {createWorkspace} from './workspace.js';
 import {createTutorial} from './tutorial.js';
@@ -11,8 +12,8 @@ const root=document.querySelector('#root'),dialogs=document.querySelector('#dial
 const key='staffprofiler.recreation.v1';
 const fresh=()=>({clients:[['22','The Blennerhassett'],['26','New Zealand Loyal Party'],['28','NZ Political Watch'],['30','The Warehouse Group'],['31','Acme Enterprises']].map(([id,Client])=>({id,Client,parent:'root',IsActive:true})),staff:[],applicants:[],jobs:[],users:[{id:'1',Display:'Demo Administrator',client:'root',UserName:'administrator',Email:'administrator@example.test'},{id:'2',Display:'Demo User',client:'root',UserName:'demo',Email:'demo@example.test'}],account:{Display:'Peter',Email:'demo@example.test',Phone:'',Address:'',Postal:''},activeClient:'root'});
 let db;try{db=JSON.parse(localStorage.getItem(key))||fresh()}catch{db=fresh()}
-const installedExamples=installChartExamples(db),installedRoster=installBlennerhassettStaff(db),installedWorldLeaders=installWorldLeaders(db);
-if(installedExamples||installedRoster||installedWorldLeaders){try{localStorage.setItem(key,JSON.stringify(db))}catch{}}
+const installedExamples=installChartExamples(db),installedRoster=installBlennerhassettStaff(db),installedWorldLeaders=installWorldLeaders(db),installedNZPoliticalWatch=installNZPoliticalWatch(db);
+if(installedExamples||installedRoster||installedWorldLeaders||installedNZPoliticalWatch){try{localStorage.setItem(key,JSON.stringify(db))}catch{}}
 let jobTab='job-details',userTab='user-new',draft={},lastDeleted=null,modalReturn=null;
 const tabNames={'User details':'user-new','Profile Report Types':'user-reports','Datafile use':'user-datafiles','User Abilities':'user-abilities','Fees':'user-fees'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
