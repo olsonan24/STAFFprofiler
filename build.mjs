@@ -6,7 +6,7 @@ import './compile-engine.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const output=path.join(root,'dist');
 const files=[
-  'index.html','app.js','charts.js','compatibility.js','compatibility-view.js','pattern-indicators.js','pressure-index.js','pressure-dashboard.js','company-report.js','flagged-month-report.js','personal-chart.js','person-report.js','report-descriptions.js','timeline-sheet.js','chart-data.js','blennerhassett-staff.js','world-leaders-staff.js','nz-political-watch-staff.js','pmei.js','app.css','design.css','timeline-sheet.css','pressure-dashboard.css','workspace.js','tutorial.js','icons.js','assets/chart-engine.js','templates.json','presets.json',
+  'index.html','app.js','charts.js','compatibility.js','compatibility-view.js','pattern-indicators.js','pressure-index.js','pressure-dashboard.js','company-report.js','flagged-month-report.js','personal-chart.js','person-report.js','report-descriptions.js','report-periods.js','compact-report-descriptions.js','timeline-sheet.js','chart-data.js','blennerhassett-staff.js','world-leaders-staff.js','nz-political-watch-staff.js','pmei.js','app.css','design.css','timeline-sheet.css','pressure-dashboard.css','workspace.js','tutorial.js','icons.js','assets/chart-engine.js','templates.json','presets.json',
   'assets/source.css','assets/fontawesome.woff2',
   'assets/icons/staffprofiler6_white.svg'
 ];

@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+import {buildPersonChart} from '../assets/chart-engine.js';
+import {buildReportPeriod,renderReportPeriod} from '../report-periods.js';
+import {descriptionFor,renderDescriptionLibrary,buildReportYearExplorer,renderReportYearExplorer} from '../person-report.js';
+import {COMPACT_DESCRIPTION_INDEX as index,COMPACT_DESCRIPTION_TEXTS as texts,FULL_COMPACT_DESCRIPTION_TEXTS as full} from '../compact-report-descriptions.js';
+const audit=JSON.parse(await fs.readFile(new URL('../docs/compact-report-narrative-audit.json',import.meta.url),'utf8'));
+const person={id:'a',FullName:'Anthony Albanese',CalledName:'Anthony Albanese',txtBirthdate:'02-03-1963'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+
+test('every populated compact entry is retained, independently audited and available in full reference',()=>{
+  const counts={'Stack - Mini Ess':114,'Stack - Mini Com':114,'Stack - Mini PY':111,'Scanner - Personal Month Essence':114,'Personal Month Combiner':65,'Scanner - Personal Month':111};
+  assert.deepEqual(Object.fromEntries(Object.entries(index).map(([k,v])=>[k,Object.keys(v).length])),counts);
+  assert.equal(audit.entries.length,629);
+  for(const entry of audit.entries){
+    const text=full[index[entry.category][entry.number]];
+    assert.equal(sha(entry.source),entry.sourceHash);
+    assert.equal(sha(text),entry.correctedHash);
+    assert.equal(text,entry.corrected);
+    assert.equal(text.split(/\n\s*\n/).filter(p=>p.trim()).length,entry.source.split(/\n\s*\n/).filter(p=>p.trim()).length,'all source paragraphs retained');
+    const html=renderDescriptionLibrary(entry.category,entry.number,esc);
+    for(const paragraph of text.split(/\n\s*\n/))assert.ok(html.includes(esc(paragraph.trim())));
+    assert.doesNotMatch(text.replace(/\bi\.e\./gi,'that is'),/\b(i|me|my|mine|myself|we|us|our|ours|ourselves|you|your|yours|yourself|yourselves)\b/i,entry.category+' '+entry.number);
+    assert.doesNotMatch(text,/\bthey (is|has|was|does|needs|wants)\b|should do not|should balance is|\bmindfull\b|\bthem self\b|\bto to\b/i);
+  }
+});
+
+test('annual previews use compact PYE, COM and PY in the requested order',()=>{
+  for(const year of [2020,2026,2032]){
+    const calc=buildPersonChart(person,year,0).focus,period=buildReportPeriod(person,year);
+    assert.deepEqual(period.sections.map(s=>s.key),['ess','com','py']);
+    assert.equal(period.title,`For the Year ${year}`);
+    for(const section of period.sections){assert.deepEqual(section.value,calc[section.key]);assert.deepEqual(section.description,descriptionFor(section.category,calc[section.key],index,texts));}
+  }
+});
+
+test('each month uses its own PME, MCOM and PM instead of annual values',()=>{
+  const calc=buildPersonChart(person,2026,0).focus;
+  for(let month=1;month<=12;month++){
+    const period=buildReportPeriod(person,2026,month);
+    assert.deepEqual(period.sections.map(s=>s.key),['pme','mcom','pm']);
+    for(const section of period.sections){assert.deepEqual(section.value,calc.months[month-1][section.key]);assert.deepEqual(section.description,descriptionFor(section.category,section.value,index,texts));}
+  }
+  assert.equal(buildReportPeriod(person,2026,3).title,'For March 2026');
+  assert.notDeepEqual(buildReportPeriod(person,2026,3).sections,buildReportPeriod(person,2026,6).sections);
+  assert.throws(()=>buildReportPeriod(person,2026,0));assert.throws(()=>buildReportPeriod(person,2026,13));
+});
+
+test('missing identities do not fabricate periods; rendered text is escaped and pin state is explicit',()=>{
+  const missing=buildReportPeriod({...person,NeedsReview:true},2026,3);
+  assert.ok(missing.error);assert.ok(missing.sections.every(s=>s.description.text===null));
+  const period=buildReportPeriod(person,2026,3);period.sections[0].description.text='<script>alert(1)</script>';
+  const html=renderReportPeriod(period,esc,true);
+  assert.doesNotMatch(html,/<script>/);assert.match(html,/&lt;script&gt;/);assert.match(html,/Pinned · close with ×/);assert.match(html,/Close period insights/);
+  assert.match(renderReportPeriod(period,esc,false),/Preview · click the tile/);
+});
+
+test('every year exposes twelve accessible month buttons while keeping canonical colors',()=>{
+  const explorer=buildReportYearExplorer(person,2026),html=renderReportYearExplorer(explorer,esc);
+  assert.equal((html.match(/data-chart-action="report-explore-month"/g)||[]).length,156);
+  assert.match(html,/aria-label="Explore March 2026"/);
+  assert.match(html,/data-month="3"/);
+  const narrow=renderReportYearExplorer(buildReportYearExplorer(person,1963),esc);
+  assert.doesNotMatch(narrow,/data-year="1962"/);
+});
+
