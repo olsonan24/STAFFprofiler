@@ -85,3 +85,13 @@
   .person-report .eyebrow{font-size:7pt!important;letter-spacing:1pt!important}.report-section p{orphans:3;widows:3;break-inside:auto}
   .report-print-footer{display:block!important;border-top:1.5pt solid #193d34;margin-top:6mm;padding-top:3mm;font-size:8pt;color:#657566;break-inside:avoid}
 }
+.dialog-content>.report-year-panel[data-pinned="false"]{width:min(420px,calc(100% - 24px));max-height:230px;pointer-events:none}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-panel-heading{padding:10px 16px}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-panel-heading h3{font-size:20px;margin:3px 0}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-panel-heading .eyebrow{display:none}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-panel-heading .icon-button{display:none}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-panel-reading{padding:0 16px 8px;max-height:none;overflow:hidden}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-insight{padding:8px 0}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-insight h4{font-size:12px;line-height:1.3;margin:0 0 4px}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-insight p{font-size:12px!important;line-height:1.4!important;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+.dialog-content>.report-year-panel[data-pinned="false"] .report-year-insight p~p{display:none}

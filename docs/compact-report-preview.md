@@ -15,6 +15,8 @@ The nine full report sections retain their existing descriptions. The timeline u
 
 Hover or keyboard focus opens a temporary preview. Clicking pins the selected year or month. The close button or Escape dismisses it. Other tile hovers and outside clicks do not replace or close pinned text. A deliberate click on another tile changes the selection. Report returns from Other insights and print preview preserve the pinned period and explored range.
 
+Temporary previews are at most 420px wide and 230px high, with a one-line excerpt for each section. They sit wholly above or below the selected tile with a 12px gap and disappear when the report scrolls. Clicking expands the same complete descriptions into the pinned, independently scrollable reading panel. Preview excerpts change presentation only; no saved paragraphs are removed. Browser verification confirmed a 420×230px preview clear of the focused month, dismissal on Page Down, and full March 2026 text on click with working close controls.
+
 All complete corrected entries are available in the administrator's Other insights library. Personal previews retain the existing distinction between personal interpretations and full source reference: explicit mental-health claims are kept in source reference rather than inferred about a named person. Every original source paragraph remains in the complete catalogue.
 
 Validation: 111 automated tests passed, syntax checks passed, and the production build includes both new modules. Browser checks covered exact month selection, annual section order, close behavior, pinned range navigation, and returning from the complete reference library.

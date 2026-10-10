@@ -64,7 +64,22 @@ export function createPersonalCharts({personFor,dialog,esc,canBrowseDescriptions
     const shell=panel.closest('.dialog-content');if(shell&&panel.parentElement!==shell)shell.append(panel);
     document.querySelectorAll('[data-report-period]').forEach(button=>button.setAttribute('aria-expanded',String(Number(button.dataset.year)===year&&(button.dataset.month?Number(button.dataset.month):null)===month)));
     const anchor=document.querySelector(periodSelector(year,month));
-    if(shell){const bounds=shell.getBoundingClientRect(),tile=anchor?.getBoundingClientRect();panel.style.top=Math.max(58,Math.min(shell.clientHeight-panel.offsetHeight-18,(tile?.top??bounds.bottom)-bounds.top-panel.offsetHeight-14))+'px';}
+    if(shell){
+      const bounds=shell.getBoundingClientRect(),tile=anchor?.getBoundingClientRect();
+      panel.style.removeProperty('max-height');panel.style.removeProperty('left');panel.style.removeProperty('right');
+      if(!pinned&&tile){
+        // Keep a brief preview wholly above or below its tile, away from the pointer.
+        const above=Math.max(0,tile.top-bounds.top-12),below=Math.max(0,bounds.bottom-tile.bottom-12);
+        const useAbove=above>=below,space=useAbove?above:below;
+        if(space<90){dismissYearInsights(null,true);return;}
+        panel.style.maxHeight=Math.min(230,space)+'px';
+        const left=Math.max(12,Math.min(shell.clientWidth-panel.offsetWidth-12,tile.left-bounds.left));
+        panel.style.left=left+'px';panel.style.right='auto';
+        panel.style.top=(shell.scrollTop+(useAbove?tile.top-bounds.top-panel.offsetHeight-12:tile.bottom-bounds.top+12))+'px';
+      }else{
+        panel.style.top=(shell.scrollTop+Math.max(58,Math.min(shell.clientHeight-panel.offsetHeight-18,(tile?.top??bounds.bottom)-bounds.top-panel.offsetHeight-14)))+'px';
+      }
+    }
     if(scroll&&pinned)panel.focus({preventScroll:true});
   }
   function previewPeriod(event){
@@ -117,6 +132,9 @@ export function createPersonalCharts({personFor,dialog,esc,canBrowseDescriptions
   addEventListener('pointerout',leavePeriod);
   addEventListener('focusin',previewPeriod);
   addEventListener('focusout',leavePeriod);
+  // A moving timeline must never leave a hover card floating over the next tile.
+  addEventListener('scroll',()=>dismissYearInsights(null),true);
+  addEventListener('wheel',()=>dismissYearInsights(null),{passive:true,capture:true});
   addEventListener('resize',()=>{fit();if(openYear!==null)chooseReportYear(openYear,false,openMonth,periodPinned);});
   addEventListener('keydown',event=>{if(event.key==='Escape'&&dismissYearInsights(null,true)){event.preventDefault();event.stopImmediatePropagation();}},true);
   return {show,report,handleClick,handleInput,handleChange,dismissYearInsights};
