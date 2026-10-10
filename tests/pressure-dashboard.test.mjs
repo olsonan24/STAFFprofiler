@@ -1,6 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createChartWorkspace} from '../charts.js';
+import {pressureGraphRow} from '../pressure-dashboard.js';
+import {aggregatePressureMonth} from '../pressure-index.js';
+
+test('colour shares use every eligible monthly cell and retain the original average',()=>{
+  const series=[aggregatePressureMonth([{tone:'red',score:100},{tone:'yellow',score:25},{tone:'green',score:0},{tone:'green',score:0},null])];
+  const props={series,periods:[{year:2026,monthIndex:0}],selectedIndex:0,esc:String,metric:'colors'};
+  const before=structuredClone(series);
+  const green=pressureGraphRow({...props,colors:['green']});
+  assert.match(green,/Green 2 \/ 4 \(50.0%\)/);
+  assert.match(green,/pressure-color-green" style="height:50%"/);
+  assert.doesNotMatch(green,/pressure-color-segment pressure-color-red/);
+  assert.match(green,/<strong>31.3%<\/strong>/);
+  const all=pressureGraphRow({...props,colors:['red','yellow','green']});
+  assert.match(all,/Red 1 \/ 4 \(25.0%\).*Amber 1 \/ 4 \(25.0%\).*Green 2 \/ 4 \(50.0%\)/);
+  assert.equal((all.match(/pressure-color-segment/g)||[]).length,3);
+  assert.match(all,/1 missing/);
+  assert.deepEqual(series,before);
+  const empty=pressureGraphRow({...props,series:[aggregatePressureMonth([null])],colors:['green']});
+  assert.match(empty,/Green 0 \/ 0 \(Unavailable\)/);
+  assert.doesNotMatch(empty,/NaN|Infinity/);
+});
+
+test('independent colour checkboxes switch the graph and can return to the average',()=>{
+  const {host,chart,change,action}=setup();
+  const toggle=(tone,checked)=>chart.handleChange({target:{dataset:{chartPressureColor:tone},checked,matches:s=>s==='[data-chart-pressure-color]'}});
+  toggle('green',true);
+  assert.match(host.innerHTML,/data-chart-pressure-color="green" checked/);
+  assert.equal((host.innerHTML.match(/pressure-color-segment pressure-color-green/g)||[]).length,60);
+  toggle('yellow',true);toggle('red',true);
+  assert.equal((host.innerHTML.match(/pressure-color-segment/g)||[]).length,180);
+  change('data-chart-pressure-metric','pressure');
+  assert.match(host.innerHTML,/class="pressure-bar /);
+  change('data-chart-pressure-metric','colors');
+  action('pressure-later');
+  assert.equal((host.innerHTML.match(/pressure-color-segment/g)||[]).length,180);
+  toggle('red',false);toggle('yellow',false);toggle('green',false);
+  assert.doesNotMatch(host.innerHTML,/pressure-color-segment/);
+  assert.match(host.innerHTML,/value="pressure" selected/);
+});
 
 function setup(){
   const people=[

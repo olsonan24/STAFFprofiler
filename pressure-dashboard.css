@@ -33,6 +33,15 @@
 .pressure-disabled{grid-column:1/-1;display:grid;place-items:center;text-align:center;padding:20px;font-size:12px;color:#617465;line-height:1.6}
 .pressure-metric-control{display:flex;align-items:center;gap:7px;font-size:11px;color:#385243;white-space:nowrap}
 .pressure-metric-control select{max-width:148px;border:1px solid #dce5d7;border-radius:6px;background:#fff;padding:7px;color:#264b35}
+.pressure-color-controls{display:flex;flex-wrap:wrap;gap:10px;border:1px solid #dce5d7;border-radius:6px;padding:5px 9px;margin:0;color:#385243;font-size:11px}
+.pressure-color-controls legend{font-size:10px;padding:0 4px}
+.pressure-color-controls label{display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.pressure-color-key{display:inline-block;width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.pressure-color-red{background:#cb5141}.pressure-color-yellow{background:#d9ad41}.pressure-color-green{background:#65a774}
+.pressure-bar-track.pressure-color-stack{flex-direction:column;justify-content:flex-end;align-items:stretch}
+.pressure-color-segment{display:block;width:100%;flex-shrink:0}
+.pressure-color-summary{display:grid;gap:6px;margin-bottom:12px;font-size:11px;line-height:1.5}
+.pressure-color-summary span{display:flex;align-items:center;gap:5px}
 .pressure-views{display:flex;gap:3px;background:#f0f3ec;border:1px solid #e0e7db;padding:3px;border-radius:8px}
 .pressure-views button{padding:9px 12px;background:transparent;border:0;border-radius:6px;color:#55715e;font:600 11px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .pressure-views button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #15372413;color:#164734}
