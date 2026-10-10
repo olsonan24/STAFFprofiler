@@ -51,6 +51,7 @@ test('ranking excludes reference, resolves ties, puts missing metric last and sw
   const reverse=compareGroup(people[1],people).find(r=>r.personId==='a');assert.equal(rows.find(r=>r.personId==='b').comparison.reverse.nameCentered.called,reverse.comparison.called);
   const mock=(id,whole,called,overall)=>({personId:id,name:id,comparison:{whole,called,gap:whole-called,forward:{overall}}});
   assert.deepEqual(rankComparisons([mock('z',95,80,90),mock('a',95,95,70),mock('b',80,95,95)]).map(r=>r.personId),['a','z','b']);
+  assert.deepEqual(rankComparisons([mock('z',95,100,100),mock('a',95,20,20),mock('b',80,100,100)]).map(r=>r.personId),['a','z','b']);
   assert.deepEqual(rankComparisons([mock('z',95,80,90),mock('a',95,95,70)],'alphabetical').map(r=>r.personId),['a','z']);
 });
 test('all outputs bounded and custom configuration changes overall without overwriting primary bars',()=>{
@@ -66,16 +67,17 @@ test('workspace shuffles repeatedly, saves reference and sort, and preserves per
   globalThis.addEventListener=()=>{};globalThis.location={pathname:'/jobs/test/results'};
   let saves=0,dialog='';const db={activeClient:'test',staff:people,applicants:[]};
   const create=()=>createChartWorkspace({db,root,modal:html=>dialog=html,closeDialog:()=>{},go:()=>{},notify:()=>{},visible:()=>people,esc:v=>String(v??'').replaceAll('"','&quot;'),persist:()=>{saves++;return true;}});
-  const charts=create(),job={id:'test',mode:'shuffle',StaffID:'a',Job:'Test','job-selection-ids':people.map(p=>p.id)};
+  const charts=create(),job={id:'test',mode:'shuffle',StaffID:'a',CompatibilitySort:'called',Job:'Test','job-selection-ids':people.map(p=>p.id)};
   charts.render(job);assert.equal((host.innerHTML.match(/class="month-cell /g)||[]).length,120);assert.match(host.innerHTML,/compatibility-whole/);assert.doesNotMatch(host.innerHTML,/Sample matching aggregate/);
-  charts.handleChange({target:{matches:selector=>selector==='[data-chart-sort]',value:'called'}});assert.equal(job.CompatibilitySort,'called');
-  for(const id of ['b','c','a']){charts.handleClick({preventDefault:()=>{},target:{closest:()=>({dataset:{chartAction:'reshuffle',person:id}})}});assert.equal(job.ReferencePersonID,id);assert.match(host.innerHTML,/<option value="called" selected>/);assert.equal((host.innerHTML.match(/class="month-cell /g)||[]).length,120);
-    const expected=compareGroup(people.find(p=>p.id===id),people,'called');
+  charts.handleChange({target:{matches:selector=>selector==='[data-chart-sort]',value:'called'}});assert.equal(job.CompatibilitySort,'whole');
+  charts.handleChange({target:{matches:selector=>selector==='[data-chart-sort]',value:'alphabetical'}});assert.equal(job.CompatibilitySort,'alphabetical');
+  for(const id of ['b','c','a']){charts.handleClick({preventDefault:()=>{},target:{closest:()=>({dataset:{chartAction:'reshuffle',person:id}})}});assert.equal(job.ReferencePersonID,id);assert.match(host.innerHTML,/<option value="whole" selected>Full Name · Best to Least/);assert.doesNotMatch(host.innerHTML,/<option value="called"/);assert.equal((host.innerHTML.match(/class="month-cell /g)||[]).length,120);
+    const expected=compareGroup(people.find(p=>p.id===id),people,'whole');
     assert.deepEqual([...host.innerHTML.matchAll(/compatibility-whole" style="width:([^%]+)%/g)].map(m=>Number(m[1])),expected.map(row=>row.comparison.whole));
     assert.deepEqual([...host.innerHTML.matchAll(/compatibility-called" style="width:([^%]+)%/g)].map(m=>Number(m[1])),expected.map(row=>row.comparison.called));
     assert.deepEqual([...host.innerHTML.matchAll(/<tr data-record="([^"]+)"/g)].map(m=>m[1]),expected.map(row=>row.name.toLowerCase()));
   }
-  create().render(job);assert.match(host.innerHTML,/<option value="called" selected>/);assert.equal(saves,4);
+  create().render(job);assert.match(host.innerHTML,/<option value="whole" selected>/);assert.equal(saves,5);
   charts.personMenu('b');assert.match(dialog,/Full Lettrology Compatibility Breakdown/);assert.match(dialog,/Shuffle to this person/);
   assert.equal(buildPersonChart(people[0],2026,0).report.fullLettersTotal,formatCompound(buildCompatibilityIdentity(people[0]).positions.whole));
 });

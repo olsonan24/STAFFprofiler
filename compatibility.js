@@ -95,7 +95,7 @@ export function rankComparisons(rows,mode='whole'){
   return [...rows].sort((a,b)=>{
     const stable=()=>a.name.localeCompare(b.name)||String(a.personId).localeCompare(String(b.personId));
     if(mode==='alphabetical')return stable();
-    return descending(metric(a),metric(b))||(mode==='whole'?descending(a.comparison.called,b.comparison.called):0)||descending(a.comparison.forward.overall,b.comparison.forward.overall)||stable();
+    return descending(metric(a),metric(b))||(mode==='whole'?0:descending(a.comparison.forward.overall,b.comparison.forward.overall))||stable();
   });
 }
 export function compareGroup(referencePerson,people,mode='whole',config=DEFAULT_CONFIG){
