@@ -1,4 +1,5 @@
 import {icon} from './icons.js';
+import {DASHBOARD_LESSONS,REPORT_LESSONS,WORKSPACE_LESSONS} from './tutorial-content.js';
 
 // Help and the guided tour share these explanations.
 export const RESULTS_GUIDE=[
@@ -25,7 +26,7 @@ export const RESULTS_GUIDE=[
  ['.pressure-table-wrap','Open a monthly report','Select a person’s name or Read report for their selected-month channels, percentage, annual markers, and available descriptions. Open full personal report continues to their main report; View calculated chart opens the chart. Navigation follows the review year.','people'],
  ['.timeline-person','Personal charts, reports, and shuffling','Select a name for View their chart, View their report, Edit their details, and—in a staff shuffle—Shuffle to this person. Charts explore years, months, and ages. Report tiles offer brief hover previews; click to pin the full year or month reading. Back returns to the person menu. Print report opens a printable view; permitted users can open Other Insights for complete reference descriptions.'],
  ['.company-report-launch','Company Report and printing','Company Report opens the existing job and selected-month summary, with trends, coverage, and reporting breakdown. Print / Save as PDF prints that company report. Person-report printing is separate. Missing records remain identified rather than treated as Green.']
-].map(([target,title,text,view])=>({target,title,text,view}));
+].map(([target,title,text,view],index)=>({target,title,text,view,sections:DASHBOARD_LESSONS[index]})).concat(REPORT_LESSONS);
 const INTRO=[
  ['/', '.page-heading','Welcome to your workspace','Use Next and Back to learn in order, or Jump to topic for a specific control. Replay the tour from Help or the sidebar. People & patterns has its own Explain this section button.'],
  ['/', '.client-switcher','Start with the right client','Staff, applicants, and jobs belong to the selected organisation. The tour returns to the client and page where it started.'],
@@ -38,11 +39,15 @@ const OUTRO=[
  {path:'/users',target:'.page-heading',title:'Users and My account',text:'Users manages access and permissions. My account contains personal account details. Access determines whether detailed calculations and the reference description library are available.'},
  {path:'/',target:'.tour-card',title:'Continue learning from Help',text:'Help contains the same dashboard explanations as this guide. Replay the workspace tour from the sidebar or Explain this section on job results. This demo stores records in the current browser without cloud sync.'}
 ];
+export const WORKSPACE_GUIDE=[...INTRO,...OUTRO].map((step,index)=>({...step,sections:WORKSPACE_LESSONS[index]}));
 export function tutorialSteps(resultsPath,resultsOnly=false){
  const results=resultsPath?RESULTS_GUIDE.map(step=>({...step,path:resultsPath})):[];
- return resultsOnly?results:[...INTRO,...results,...OUTRO];
+ return resultsOnly?results:[...WORKSPACE_GUIDE.slice(0,INTRO.length),...results,...WORKSPACE_GUIDE.slice(INTRO.length)];
 }
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+export function renderGuideLesson(step){
+ return `<p class="guide-introduction">${esc(step.text)}</p>${(step.sections||[]).map(section=>`<section class="guide-lesson-section"><h3>${esc(section.heading)}</h3>${(section.paragraphs||[]).map(text=>`<p>${esc(text)}</p>`).join('')}${section.items?`<ul>${section.items.map(text=>`<li>${esc(text)}</li>`).join('')}</ul>`:''}</section>`).join('')}`;
+}
 export function createTutorial({db,go,persist,closeDialog}){
  const host=document.querySelector('#tutorial');
  let index=-1,steps=[],returnPath='/',returnClient='root',focusReturn=null,resultsPath=null,resultsClient=null,resultsOnly=false,returnView=null;
@@ -62,7 +67,7 @@ export function createTutorial({db,go,persist,closeDialog}){
    const view=step.view==='people'?'pressure-people':'pressure-overview',button=document.querySelector(`[data-chart-action="${view}"]`);
    if(button?.getAttribute('aria-pressed')==='false')button.click();
   }
-  host.innerHTML=`<div class="tour-spotlight" aria-hidden="true"></div><section class="tour-popover" role="dialog" aria-modal="false" aria-labelledby="tour-title"><div class="tour-top"><span class="eyebrow">${resultsOnly?'PEOPLE &amp; PATTERNS GUIDE':'WORKSPACE TOUR'} / ${String(index+1).padStart(2,'0')}</span><button class="icon-button" data-tour-action="exit" aria-label="Exit tutorial">${icon('close')}</button></div><label class="tour-topic-label">Jump to topic<select data-tour-topic aria-label="Jump to tutorial topic">${steps.map((value,i)=>`<option value="${i}" ${i===index?'selected':''}>${i+1}. ${esc(value.title)}</option>`).join('')}</select></label><div class="tour-progress" aria-label="Step ${index+1} of ${steps.length}">${steps.map((_,i)=>`<i class="${i<=index?'filled':''}"></i>`).join('')}</div><h2 id="tour-title">${esc(step.title)}</h2><p>${esc(step.text)}</p><div class="tour-controls"><button class="text-button" data-tour-action="previous" ${index===0?'disabled':''}>Back</button><span>${index+1} / ${steps.length}</span><button class="btn btn-primary" data-tour-action="next">${index===steps.length-1?'Finish tour':'Next'}${icon(index===steps.length-1?'check':'arrow')}</button></div>${resultsOnly?'<button class="text-button tour-workspace-link" data-tour-action="workspace">Open the full workspace tour</button>':''}</section>`;
+  host.innerHTML=`<div class="tour-spotlight" aria-hidden="true"></div><section class="tour-popover" role="dialog" aria-modal="false" aria-labelledby="tour-title"><div class="tour-top"><span class="eyebrow">${resultsOnly?'PEOPLE &amp; PATTERNS GUIDE':'WORKSPACE TOUR'} / ${String(index+1).padStart(2,'0')}</span><button class="icon-button" data-tour-action="exit" aria-label="Exit tutorial">${icon('close')}</button></div><label class="tour-topic-label">Jump to topic<select data-tour-topic aria-label="Jump to tutorial topic">${steps.map((value,i)=>`<option value="${i}" ${i===index?'selected':''}>${i+1}. ${esc(value.title)}</option>`).join('')}</select></label><div class="tour-progress" aria-label="Step ${index+1} of ${steps.length}">${steps.map((_,i)=>`<i class="${i<=index?'filled':''}"></i>`).join('')}</div><h2 id="tour-title">${esc(step.title)}</h2><div class="tour-reading" role="region" tabindex="0" aria-label="Detailed explanation for ${esc(step.title)}">${renderGuideLesson(step)}</div><div class="tour-controls"><button class="text-button" data-tour-action="previous" ${index===0?'disabled':''}>Back</button><span>${index+1} / ${steps.length}</span><button class="btn btn-primary" data-tour-action="next">${index===steps.length-1?'Finish tour':'Next'}${icon(index===steps.length-1?'check':'arrow')}</button></div>${resultsOnly?'<button class="text-button tour-workspace-link" data-tour-action="workspace">Open the full workspace tour</button>':''}</section>`;
   document.querySelector(step.target)?.scrollIntoView?.({block:'center',inline:'nearest',behavior:'instant'});position();host.querySelector('[data-tour-action="next"]').focus();
  }
  function exit(completed=false){

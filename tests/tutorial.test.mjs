@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {RESULTS_GUIDE,tutorialSteps,createTutorial} from '../tutorial.js';
+import {RESULTS_GUIDE,tutorialSteps,createTutorial,renderGuideLesson} from '../tutorial.js';
+import {REPORT_SECTIONS} from '../person-report.js';
+import {readFileSync} from 'node:fs';
 
 test('guide covers every review control and explains separate graph and people filters',()=>{
   for(const target of ['.pressure-views','[data-chart-sort]','[data-chart-pressure-metric]','.pressure-color-controls',
@@ -24,6 +26,40 @@ test('guide paths use an actual job and empty workspaces get only general steps'
   assert.equal(tutorialSteps(null).length,8);
   assert.equal(tutorialSteps(null,true).length,0);
   assert.ok(tutorialSteps(path).length>RESULTS_GUIDE.length);
+});
+
+test('every dashboard and workspace lesson teaches meaning, use, an example and interpretation',()=>{
+  for(const step of tutorialSteps('/jobs/actual/results')){
+    assert.ok(step.sections?.length>=4,step.title);
+    const text=step.sections.flatMap(section=>[...(section.paragraphs||[]),...(section.items||[])]).join(' ');
+    assert.ok(text.split(/\s+/).length>=90,step.title+' needs a substantive beginner explanation');
+    assert.ok(step.sections.some(section=>section.heading==='Try this example'),step.title);
+    const html=renderGuideLesson(step);
+    assert.ok(html.includes('guide-lesson-section'),step.title);
+  }
+});
+
+test('all personal report contents and period/reference/print controls have dedicated lessons',()=>{
+  for(const section of REPORT_SECTIONS){
+    assert.ok(RESULTS_GUIDE.some(step=>step.title.startsWith('Report: '+section.title)),section.title);
+  }
+  const text=RESULTS_GUIDE.map(step=>JSON.stringify(step)).join(' ');
+  for(const label of ['Category','Number','Report year','Update report','Predictive Drivers','Monthly Projections','Chart size','Explore by age','Print / Save as PDF'])assert.ok(text.includes(label),label);
+  assert.match(text,/Complete original interpretations for general reference\./);
+  assert.match(text,/31\.25%/);
+  assert.match(text,/3 through selected month/);
+  assert.match(text,/channel-based formula/);
+});
+
+test('shared detailed explanations render safely in both tour and Help',()=>{
+  const html=renderGuideLesson({text:'A & B',sections:[{heading:'<script>',paragraphs:['<b>example</b>'],items:['A > B']}]});
+  assert.match(html,/A &amp; B/);assert.match(html,/&lt;script&gt;/);assert.match(html,/&lt;b&gt;example&lt;\/b&gt;/);assert.match(html,/A &gt; B/);
+  assert.doesNotMatch(html,/<script>|<b>example/);
+  const workspace=readFileSync(new URL('../workspace.js',import.meta.url),'utf8');
+  assert.match(workspace,/renderGuideLesson\(step\)/,'Help must retain full lesson content rather than only the brief introduction');
+  const {tour,host}=setup();tour.start('results');
+  assert.match(host.innerHTML,/class="tour-reading" role="region" tabindex="0"/);
+  assert.match(host.innerHTML,/What it means/);assert.match(host.innerHTML,/Try this example/);
 });
 
 function setup({path='/jobs/real/results',client='mine',jobs=[{id:'real',client:'mine'}]}={}){
