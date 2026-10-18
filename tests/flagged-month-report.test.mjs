@@ -19,7 +19,7 @@ test('monthly report reuses the exact triggered PM PME and MCOM alerts and exist
   assert.equal(report.person.id,person.id);
   assert.equal(report.monthIndex,period.monthIndex);
   assert.equal(report.channels.length,3);
-  assert.deepEqual(report.channels.map(c=>c.source),['PM','PME','MCOM']);
+  assert.deepEqual(report.channels.map(c=>c.source),['PME','PM','MCOM']);
   for(const channel of report.channels){
     assert.equal(channel.value,signal.monthlyValues[channel.source]);
     assert.equal(channel.active,signal.monthlyAlerts.some(r=>r.source===channel.source&&r.active));
@@ -27,6 +27,7 @@ test('monthly report reuses the exact triggered PM PME and MCOM alerts and exist
   assert.deepEqual(report.markers,[...new Set(signal.monthlyAlerts.flatMap(x=>x.markers))].sort((a,b)=>a-b));
   assert.deepEqual(report.annualSections.map(s=>s.key),['ess','py','com']);
   const html=renderFlaggedMonthReport(report,esc);
+  assert.deepEqual([...html.matchAll(/class="flagged-month-source">(.*?)<\/span>/g)].map(match=>match[1]),['PME','PM','MCOM']);
   assert.match(html,/Why this month was flagged/);
   assert.match(html,/What the percentage means/);
   assert.match(html,/Monthly background|Annual background/);

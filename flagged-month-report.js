@@ -4,8 +4,8 @@ import {formatCompound} from './assets/chart-engine.js';
 
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const CHANNELS=[
-  {source:'PM',title:'Personal Month',focus:'Monthly environment and day-to-day conditions'},
   {source:'PME',title:'Personal Month Essence',focus:'Personal response and inner experience for the month'},
+  {source:'PM',title:'Personal Month',focus:'Monthly environment and day-to-day conditions'},
   {source:'MCOM',title:'Monthly Combiner',focus:'How the monthly influences combine'}
 ];
 // Questions are prompts for conversation, NOT claimed canonical interpretations or predictions.

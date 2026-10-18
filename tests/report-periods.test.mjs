@@ -28,26 +28,41 @@ test('every populated compact entry is retained, independently audited and avail
   }
 });
 
-test('annual previews use compact PYE, COM and PY in the requested order',()=>{
+test('annual previews read feelings, circumstances, then approach: PYE, PY, COM',()=>{
   for(const year of [2020,2026,2032]){
     const calc=buildPersonChart(person,year,0).focus,period=buildReportPeriod(person,year);
-    assert.deepEqual(period.sections.map(s=>s.key),['ess','com','py']);
+    assert.deepEqual(period.sections.map(s=>s.key),['ess','py','com']);
     assert.equal(period.title,`For the Year ${year}`);
     for(const section of period.sections){assert.deepEqual(section.value,calc[section.key]);assert.deepEqual(section.description,descriptionFor(section.category,calc[section.key],index,texts));}
+    checkReadingOrderAndText(period);
   }
 });
 
-test('each month uses its own PME, MCOM and PM instead of annual values',()=>{
+test('each month reads PME, PM, MCOM while retaining its own canonical values and descriptions',()=>{
   const calc=buildPersonChart(person,2026,0).focus;
   for(let month=1;month<=12;month++){
     const period=buildReportPeriod(person,2026,month);
-    assert.deepEqual(period.sections.map(s=>s.key),['pme','mcom','pm']);
+    assert.deepEqual(period.sections.map(s=>s.key),['pme','pm','mcom']);
     for(const section of period.sections){assert.deepEqual(section.value,calc.months[month-1][section.key]);assert.deepEqual(section.description,descriptionFor(section.category,section.value,index,texts));}
+    checkReadingOrderAndText(period);
   }
   assert.equal(buildReportPeriod(person,2026,3).title,'For March 2026');
   assert.notDeepEqual(buildReportPeriod(person,2026,3).sections,buildReportPeriod(person,2026,6).sections);
   assert.throws(()=>buildReportPeriod(person,2026,0));assert.throws(()=>buildReportPeriod(person,2026,13));
 });
+
+function checkReadingOrderAndText(period){
+  for(const pinned of [false,true]){
+    const html=renderReportPeriod(period,esc,pinned);
+    const headings=[...html.matchAll(/<h4>(.*?)<\/h4>/g)].map(match=>match[1]);
+    assert.deepEqual(headings,period.sections.map(section=>esc(section.title)));
+    for(const section of period.sections){
+      // The renderer omits only a redundant catalogue heading. Every body
+      // paragraph remains, in both the hover preview and pinned reading.
+      for(const paragraph of (section.description.text||'').trim().split(/\n\s*\n/).slice(1))assert.ok(html.includes(esc(paragraph.trim())));
+    }
+  }
+}
 
 test('missing identities do not fabricate periods; rendered text is escaped and pin state is explicit',()=>{
   const missing=buildReportPeriod({...person,NeedsReview:true},2026,3);

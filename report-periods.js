@@ -5,13 +5,13 @@ import {COMPACT_DESCRIPTION_INDEX,COMPACT_DESCRIPTION_TEXTS} from './compact-rep
 export const PERIOD_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const annualSections=[
   ['ess','Stack - Mini Ess','How they are feeling this year'],
-  ['com','Stack - Mini Com','How they should approach their work for best results'],
-  ['py','Stack - Mini PY','Circumstances they have to deal with']
+  ['py','Stack - Mini PY','Circumstances they have to deal with'],
+  ['com','Stack - Mini Com','How they should approach their work for best results']
 ];
 const monthlySections=[
   ['pme','Scanner - Personal Month Essence','Predictive Drivers'],
-  ['mcom','Personal Month Combiner','How they should approach their work for best results'],
-  ['pm','Scanner - Personal Month','Monthly Projections']
+  ['pm','Scanner - Personal Month','Monthly Projections'],
+  ['mcom','Personal Month Combiner','How they should approach their work for best results']
 ];
 
 export function buildReportPeriod(person,year,month=null){

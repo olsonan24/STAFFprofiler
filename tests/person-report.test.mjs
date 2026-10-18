@@ -124,5 +124,10 @@ test('print preview contains all nine narratives in an uncluttered branded docum
   assert.match(html,/STAFF PROFILER/);assert.match(html,/PERSON REPORT · 2026/);
   assert.match(html,/print-report-now/);assert.match(html,/back-to-report/);
   assert.doesNotMatch(html,/report-year-explorer|Description sources|<input|<select/);
+  const annualTitles=['Present attitude toward life','Annual trends','Approaching the year'];
+  for(const rendered of [html,renderPersonReport(report,esc)]){
+    assert.ok(rendered.indexOf(annualTitles[0])<rendered.indexOf(annualTitles[1]));
+    assert.ok(rendered.indexOf(annualTitles[1])<rendered.indexOf(annualTitles[2]));
+  }
   for(const section of report.sections)assert.ok(html.includes(esc(section.description.text.split(/\n\s*\n/).at(-1).trim())));
 });
